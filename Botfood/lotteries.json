@@ -1,0 +1,136 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProductCollection",
+  "name": "1-800-Lottery Tiers",
+  "version": "2.3",
+  
+  "keyFeatures": {
+    "allTiersGasless": true,
+    "allTiersImmutable": true,
+    "fixedPrize": 800,
+    "fixedPrizeCurrency": "USDT",
+    "vrfProvider": "QueenBee VRF (Drand-powered)",
+    "provablyFair": true,
+    "network": "Polygon"
+  },
+  
+  "products": [
+    {
+      "id": "tier1",
+      "name": "Tier 1 Standard",
+      "entryFee": 5,
+      "entryFeeCurrency": "USDT",
+      "poolSize": 1000,
+      "playersPerPool": 200,
+      "odds": "1:200",
+      "oddsDecimal": 0.005,
+      "prize": 800,
+      "prizeCurrency": "USDT",
+      "expectedValue": -1.00,
+      "expectedValueWithSelfReferral": -0.425,
+      "gasless": true,
+      "rulesImmutable": true,
+      "selfReferralExample": {
+        "entryFee": 5.00,
+        "commissionEarned": 0.575,
+        "effectiveCost": 4.425
+      }
+    },
+    {
+      "id": "tier2",
+      "name": "Tier 2 Premium",
+      "entryFee": 10,
+      "entryFeeCurrency": "USDT",
+      "poolSize": 1000,
+      "playersPerPool": 100,
+      "odds": "1:100",
+      "oddsDecimal": 0.01,
+      "prize": 800,
+      "prizeCurrency": "USDT",
+      "expectedValue": -2.00,
+      "expectedValueWithSelfReferral": -0.85,
+      "gasless": true,
+      "rulesImmutable": true,
+      "selfReferralExample": {
+        "entryFee": 10.00,
+        "commissionEarned": 1.15,
+        "effectiveCost": 8.85
+      }
+    },
+    {
+      "id": "tier3",
+      "name": "Tier 3 VIP",
+      "entryFee": 100,
+      "entryFeeCurrency": "USDT",
+      "poolSize": 1000,
+      "playersPerPool": 10,
+      "odds": "1:10",
+      "oddsDecimal": 0.1,
+      "prize": 800,
+      "prizeCurrency": "USDT",
+      "expectedValue": -20.00,
+      "expectedValueWithSelfReferral": -8.50,
+      "gasless": true,
+      "rulesImmutable": true,
+      "selfReferralExample": {
+        "entryFee": 100.00,
+        "commissionEarned": 11.50,
+        "effectiveCost": 88.50
+      }
+    }
+  ],
+  
+  "poolDistribution": {
+    "prizePool": {
+      "rate": 0.80,
+      "rateHuman": "80%",
+      "description": "Fixed prize of $800 per draw"
+    },
+    "affiliateCommission": {
+      "rate": 0.115,
+      "rateHuman": "11.5%",
+      "description": "Paid to affiliates (including self-referral)"
+    },
+    "platformExpenses": {
+      "rate": 0.085,
+      "rateHuman": "8.5%",
+      "description": "Gas, VRF, infrastructure, maintenance"
+    }
+  },
+  
+  "tierComparison": {
+    "summary": "All tiers offer $800 USDT prize with different entry costs and odds",
+    "tiers": [
+      {
+        "tier": 1,
+        "entry": "$5",
+        "odds": "1:200",
+        "players": 200,
+        "prize": "$800",
+        "bestFor": "Casual players, frequent play"
+      },
+      {
+        "tier": 2,
+        "entry": "$10",
+        "odds": "1:100",
+        "players": 100,
+        "prize": "$800",
+        "bestFor": "Regular players, balanced odds"
+      },
+      {
+        "tier": 3,
+        "entry": "$100",
+        "odds": "1:10",
+        "players": 10,
+        "prize": "$800",
+        "bestFor": "High rollers, best odds"
+      }
+    ]
+  },
+  
+  "status": {
+    "launchDate": "Wednesday, December 25th, 2025",
+    "affiliateRegistration": "OPEN_NOW",
+    "ticketSales": "LAUNCHING Wednesday, December 25th, 2025"
+  }
+}

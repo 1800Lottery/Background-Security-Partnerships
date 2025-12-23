@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>1-800 LOTTERY | Own Your Lottery</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #F2F4F6;
+      --bg-card: #FFFFFF;
+      --color-dark: #1D1D1F;
+      --color-grey: #86868b;
+      --color-border: #E5E5EA;
+      --success: #00C805;
+      --brand: #007AFF;
+      --accent-purple: #AF52DE;
+      --accent-gold: #D4A500;
+      --shadow-soft: 0 4px 20px rgba(0,0,0,0.04);
+      --font-ui: 'Inter', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-body);
+      color: var(--color-dark);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image: 
+        linear-gradient(#e5e7eb 1px, transparent 1px),
+        linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center top;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, 
+        rgba(242,244,246,0) 0%, 
+        rgba(242,244,246,0.8) 30%, 
+        rgba(242,244,246,1) 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* CONTAINER */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* HEADER */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--color-dark);
+    }
+
+    .brand-logo {
+      width: 32px; height: 32px;
+      background: var(--color-dark);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.6rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      background: rgba(0, 200, 5, 0.1);
+      color: #008a03;
+      padding: 4px 8px;
+      border-radius: 100px;
+      font-weight: 700;
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .status-dot { 
+      width: 5px; height: 5px; 
+      background: #00C805; 
+      border-radius: 50%; 
+      animation: pulse 1.5s infinite; 
+    }
+
+    /* TICKER */
+    .ticker {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--success);
+      border-radius: 8px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 200, 5, 0.08);
+    }
+
+    .ticker-badge {
+      position: absolute; left: 0; top: 0; bottom: 0; z-index: 10;
+      background: #F5F5F7; 
+      display: flex; align-items: center; 
+      padding: 0 14px 0 8px; gap: 4px;
+      font-weight: 700; font-size: 0.5rem; 
+      color: var(--success);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .live-dot { width: 4px; height: 4px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite; }
+    .ticker-fade-left { position: absolute; left: 85px; width: 20px; height: 100%; background: linear-gradient(90deg, #FFFFFF, transparent); z-index: 5; }
+    .ticker-fade-right { position: absolute; right: 0; width: 20px; height: 100%; background: linear-gradient(270deg, #FFFFFF, transparent); z-index: 5; }
+    .ticker-track { display: flex; animation: scroll 30s linear infinite; padding-left: 100px; width: max-content; }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item { display: flex; align-items: center; gap: 4px; padding-right: 20px; font-size: 0.6rem; white-space: nowrap; }
+    .ticker-item .emoji { font-size: 0.6rem; }
+    .ticker-item .amount { font-weight: 700; }
+    .ticker-item .amount-prize { color: var(--accent-gold); }
+    .ticker-item .amount-franchise { color: #008a03; }
+    .ticker-item .amount-network { color: var(--accent-purple); }
+    .ticker-item .label { color: var(--color-grey); font-size: 0.55rem; }
+    .ticker-item .wallet { font-family: monospace; opacity: 0.4; font-size: 0.5rem; }
+
+    /* HERO CARD */
+    .hero-card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 20px 16px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+    }
+
+    .hero-card h1 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 4px;
+      color: var(--color-dark);
+    }
+
+    .hero-card h1 .highlight { color: var(--accent-purple); }
+
+    .hero-card p {
+      font-size: 0.8rem;
+      color: var(--color-grey);
+      margin-bottom: 16px;
+    }
+
+    /* VALUE GRID */
+    .value-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .value-item {
+      background: #F8F9FA;
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .value-rate {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .value-rate.purple { color: var(--accent-purple); }
+    .value-rate.gold { color: var(--accent-gold); }
+
+    .value-label {
+      font-size: 0.7rem;
+      color: var(--color-dark);
+      font-weight: 600;
+    }
+
+    .value-desc {
+      font-size: 0.6rem;
+      color: var(--color-grey);
+      margin-top: 2px;
+    }
+
+    /* WHAT YOU GET */
+    .get-section {
+      background: linear-gradient(135deg, #F8F5FF 0%, #F0EBFF 100%);
+      border: 1px solid rgba(175, 82, 222, 0.2);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .get-title {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .get-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .get-item {
+      text-align: center;
+    }
+
+    .get-icon {
+      font-size: 1.4rem;
+      margin-bottom: 6px;
+    }
+
+    .get-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      line-height: 1.3;
+    }
+
+    /* STEPS */
+    .steps-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .step-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .step-num {
+      width: 20px; height: 20px;
+      background: var(--accent-purple);
+      color: white;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 0.6rem;
+    }
+
+    .step-text {
+      font-size: 0.7rem;
+      color: var(--color-dark);
+      font-weight: 500;
+    }
+
+    .step-arrow {
+      color: var(--color-grey);
+      font-size: 0.7rem;
+    }
+
+    /* CTA BUTTON */
+    .cta-btn {
+      width: 100%;
+      padding: 14px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #AF52DE 0%, #9333CF 100%);
+      color: white;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(175, 82, 222, 0.3);
+      margin-bottom: 8px;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 24px rgba(175, 82, 222, 0.4);
+    }
+
+    .cta-btn:active {
+      transform: scale(0.98);
+    }
+
+    .cta-note {
+      text-align: center;
+      font-size: 0.65rem;
+      color: var(--color-grey);
+    }
+
+    /* PLATFORMS */
+    .platforms-card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .platforms-title {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--color-grey);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+
+    .platforms-grid {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .platform-tag {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #F5F5F7;
+      border: 1px solid var(--color-border);
+      border-radius: 100px;
+      padding: 5px 10px;
+      font-size: 0.6rem;
+      font-weight: 500;
+      color: var(--color-dark);
+    }
+
+    .platform-tag .icon {
+      font-size: 0.75rem;
+    }
+
+    /* WHY SECTION */
+    .why-card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+
+    .why-title {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--color-grey);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .why-item {
+      text-align: center;
+    }
+
+    .why-value {
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .why-value.green { color: var(--success); }
+    .why-value.purple { color: var(--accent-purple); }
+    .why-value.gold { color: var(--accent-gold); }
+
+    .why-label {
+      font-size: 0.6rem;
+      color: var(--color-grey);
+    }
+
+    /* FOOTER */
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-links { 
+      display: flex; 
+      justify-content: center; 
+      align-items: center; 
+      gap: 12px; 
+    }
+
+    .footer-link { 
+      font-family: var(--font-mono); 
+      font-size: 0.6rem; 
+      color: var(--color-grey); 
+      text-decoration: none; 
+    }
+
+    .footer-link:hover { color: var(--color-dark); }
+
+    .footer-divider { 
+      color: var(--color-border); 
+      font-size: 0.6rem; 
+    }
+
+    /* ANIMATIONS */
+    @keyframes scroll { 
+      0% { transform: translateX(0); } 
+      100% { transform: translateX(-50%); } 
+    }
+    
+    @keyframes pulse { 
+      0%, 100% { opacity: 1; } 
+      50% { opacity: 0.4; } 
+    }
+
+    /* TABLET (600px+) */
+    @media (min-width: 600px) {
+      .container {
+        padding: 24px 24px 60px;
+      }
+
+      .brand-logo {
+        width: 36px; height: 36px;
+        font-size: 0.7rem;
+      }
+
+      .brand-name {
+        font-size: 1.1rem;
+      }
+
+      .ticker {
+        height: 44px;
+      }
+
+      .hero-card {
+        padding: 28px 24px;
+      }
+
+      .hero-card h1 {
+        font-size: 1.7rem;
+      }
+
+      .value-rate {
+        font-size: 1.8rem;
+      }
+
+      .get-grid {
+        gap: 16px;
+      }
+
+      .get-icon {
+        font-size: 1.6rem;
+      }
+
+      .get-label {
+        font-size: 0.75rem;
+      }
+
+      .cta-btn {
+        padding: 16px;
+        font-size: 1rem;
+      }
+    }
+
+    /* DESKTOP (900px+) */
+    @media (min-width: 900px) {
+      .container {
+        padding: 40px 24px 80px;
+      }
+
+      .hero-card h1 {
+        font-size: 2rem;
+      }
+
+      .hero-card p {
+        font-size: 0.9rem;
+      }
+
+      .value-rate {
+        font-size: 2rem;
+      }
+
+      .cta-btn:hover {
+        transform: translateY(-3px);
+      }
+
+      .platform-tag:hover {
+        border-color: var(--accent-purple);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="brand-header">
+      <a href="/" class="brand">
+        <div class="brand-logo">1800</div>
+        <span class="brand-name">LOTTERY</span>
+      </a>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        LIVE
+      </div>
+    </header>
+
+    <!-- TICKER -->
+    <div class="ticker">
+      <div class="ticker-badge">
+        <div class="live-dot"></div> 
+        Live Payouts
+      </div>
+      <div class="ticker-fade-left"></div>
+      <div class="ticker-fade-right"></div>
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x7f...9c2d</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x4a...1e8f</span></div>
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x9d...5b7a</span></div>
+        <div class="ticker-item"><span class="emoji">💎</span><span class="amount amount-network">$4.00</span><span class="label">Network</span><span class="wallet">0x2e...6c4f</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x5f...3d9e</span></div>
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x7f...9c2d</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x4a...1e8f</span></div>
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x9d...5b7a</span></div>
+        <div class="ticker-item"><span class="emoji">💎</span><span class="amount amount-network">$4.00</span><span class="label">Network</span><span class="wallet">0x2e...6c4f</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x5f...3d9e</span></div>
+      </div>
+    </div>
+
+    <!-- HERO CARD -->
+    <div class="hero-card">
+      
+      <h1>Your Lottery. <span class="highlight">Your Business.</span></h1>
+      <p>3 minute setup. We handle the rest.</p>
+
+      <!-- VALUE GRID -->
+      <div class="value-grid">
+        <div class="value-item">
+          <div class="value-rate purple">11.5%</div>
+          <div class="value-label">On your direct sales</div>
+          <div class="value-desc">Paid instantly to wallet</div>
+        </div>
+        <div class="value-item">
+          <div class="value-rate gold">4%</div>
+          <div class="value-label">On your network's sales</div>
+          <div class="value-desc">When your affiliates sell</div>
+        </div>
+      </div>
+
+      <!-- WHAT YOU GET -->
+      <div class="get-section">
+        <div class="get-title">What You Get</div>
+        <div class="get-grid">
+          <div class="get-item">
+            <div class="get-icon">👑</div>
+            <div class="get-label">Your Branded<br>Lottery</div>
+          </div>
+          <div class="get-item">
+            <div class="get-icon">🔗</div>
+            <div class="get-label">Your Customized<br>Links</div>
+          </div>
+          <div class="get-item">
+            <div class="get-icon">📦</div>
+            <div class="get-label">Your Marketing<br>Kit</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEPS -->
+      <div class="steps-row">
+        <div class="step-item">
+          <div class="step-num">1</div>
+          <span class="step-text">Connect</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-item">
+          <div class="step-num">2</div>
+          <span class="step-text">Name it</span>
+        </div>
+        <span class="step-arrow">→</span>
+        <div class="step-item">
+          <div class="step-num">3</div>
+          <span class="step-text">Earn</span>
+        </div>
+      </div>
+
+      <!-- CTA -->
+      <button class="cta-btn" onclick="window.location.href='/own/setup'">
+        Launch Your Lottery in 3 Minutes
+      </button>
+      <p class="cta-note">$0 to start • Instant payouts • No technical skills</p>
+
+    </div>
+
+    <!-- PLATFORMS -->
+    <div class="platforms-card">
+      <div class="platforms-title">Deploy Anywhere</div>
+      <div class="platforms-grid">
+        <div class="platform-tag"><span class="icon">✈️</span> Telegram</div>
+        <div class="platform-tag"><span class="icon">💬</span> Discord</div>
+        <div class="platform-tag"><span class="icon">📱</span> LINE</div>
+        <div class="platform-tag"><span class="icon">💚</span> WhatsApp</div>
+        <div class="platform-tag"><span class="icon">𝕏</span> Twitter</div>
+        <div class="platform-tag"><span class="icon">🌐</span> Web</div>
+      </div>
+    </div>
+
+    <!-- WHY SECTION -->
+    <div class="why-card">
+      <div class="why-title">Why Franchise Owners Choose 1800</div>
+      <div class="why-grid">
+        <div class="why-item">
+          <div class="why-value green">$0</div>
+          <div class="why-label">Zero to launch</div>
+        </div>
+        <div class="why-item">
+          <div class="why-value purple">Instant</div>
+          <div class="why-label">Payouts to wallet</div>
+        </div>
+        <div class="why-item">
+          <div class="why-value gold">On-Chain</div>
+          <div class="why-label">Fully transparent</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/about" class="footer-link">About</a>
+        <span class="footer-divider">|</span>
+        <a href="/protection" class="footer-link">Player Protection</a>
+        <span class="footer-divider">|</span>
+        <a href="/proof" class="footer-link">Proof of Payments</a>
+      </div>
+    </footer>
+
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,165 @@
+📁 GitHub Repo Structure: 1800Lottery/Background-Security-Partnerships
+Background-Security-Partnerships/
+│
+├── README.md                           # Overview & navigation
+│
+├── /security/
+│   ├── SECURITY-AUDIT-REPORT-v5.md     # Main audit report (from your JSON)
+│   ├── SECURITY-AUDIT-REPORT-v5.json   # Machine-readable version
+│   ├── VULNERABILITY-DISCLOSURE.md     # How to report vulnerabilities
+│   ├── BUG-BOUNTY.md                   # Bug bounty program (if applicable)
+│   └── INCIDENT-RESPONSE.md            # Incident response procedures
+│
+├── /testing/
+│   ├── TEST-RESULTS-SUMMARY.md         # 3,900+ tests overview
+│   ├── TEST-COVERAGE-REPORT.md         # Coverage breakdown by category
+│   ├── FUND-CONSERVATION-PROOF.md      # 0 USDT variance proof
+│   ├── 301-ENTRY-SIMULATION.md         # Production simulation results
+│   ├── KEEPER-ORCHESTRATOR-TESTS.md    # 69 tests, security hardening
+│   └── ATTACK-VECTOR-ANALYSIS.md       # 180+ attack scenarios tested
+│
+├── /architecture/
+│   ├── SYSTEM-ARCHITECTURE.md          # QueenBee V4 architecture overview
+│   ├── CONTRACT-DEPENDENCY-GRAPH.md    # Contract relationships diagram
+│   ├── DATA-FLOW-DIAGRAM.md            # How funds flow through system
+│   ├── STATE-MACHINE.md                # Batch lifecycle states
+│   └── IMMUTABILITY-GUARANTEES.md      # What cannot be changed
+│
+├── /contracts/
+│   ├── DEPLOYED-ADDRESSES.md           # All mainnet contract addresses
+│   ├── DEPLOYED-ADDRESSES.json         # Machine-readable addresses
+│   ├── CONTRACT-VERIFICATION.md        # Polygonscan verification links
+│   ├── ABI/                            # Contract ABIs
+│   │   ├── Tier2EntryGate.json
+│   │   ├── Tier2BatchProcessor.json
+│   │   ├── Tier2DrawManager.json
+│   │   ├── Tier2PrizeManager.json
+│   │   ├── Tier2FundDistributor.json
+│   │   ├── Tier2AffiliateManager.json
+│   │   ├── Tier2VRFSelector.json
+│   │   ├── Tier2DiscoveryBillboard.json
+│   │   ├── Tier2ExtendedBillboard.json
+│   │   └── KeeperOrchestrator.json
+│   └── CONSTRUCTOR-ARGUMENTS.md        # Constructor args for verification
+│
+├── /economics/
+│   ├── ECONOMIC-MODEL.md               # 80/8.5/11.5 split explanation
+│   ├── FUND-DISTRIBUTION.md            # How funds are distributed
+│   ├── AFFILIATE-COMMISSION.md         # 7.5% player + 4% group breakdown
+│   ├── GAS-COST-ANALYSIS.md            # Per-entry and per-batch costs
+│   ├── TIER-COMPARISON.md              # All 3 tiers side-by-side
+│   └── ECONOMIC-MODEL.json             # Machine-readable economics
+│
+├── /operations/
+│   ├── KEEPER-ARCHITECTURE.md          # Gelato Web3 Functions setup
+│   ├── VRF-INTEGRATION.md              # Gelato VRF with fallback
+│   ├── GASLESS-RELAY.md                # ERC-2771 / Gelato Relay
+│   ├── EMERGENCY-PROCEDURES.md         # Circuit breaker / pause docs
+│   ├── MONITORING-ALERTS.md            # Critical metrics & thresholds
+│   └── MANUAL-FALLBACK.md              # Manual intervention procedures
+│
+├── /governance/
+│   ├── MULTISIG-SETUP.md               # Safe wallet configuration
+│   ├── ADMIN-CAPABILITIES.md           # What admins CAN do
+│   ├── ADMIN-RESTRICTIONS.md           # What admins CANNOT do
+│   ├── PARAMETER-BOUNDS.md             # Adjustable parameters & limits
+│   └── UPGRADE-POLICY.md               # "No upgrades" policy
+│
+├── /integration/
+│   ├── API-REFERENCE.md                # REST API documentation
+│   ├── BOT-INTEGRATION-GUIDE.md        # How bots can integrate
+│   ├── WEBHOOK-EVENTS.md               # Available webhook events
+│   ├── SDK-EXAMPLES.md                 # Code examples (JS/Python)
+│   └── BOTFOOD-SCHEMA.md               # JSON schema for botfood
+│
+├── /legal/
+│   ├── TERMS-OF-SERVICE.md             # ToS reference
+│   ├── PRIVACY-POLICY.md               # Privacy policy reference
+│   ├── DISCLAIMER.md                   # Risk disclaimers
+│   └── LICENSE.md                      # Code license (if open source)
+│
+├── /partnerships/
+│   ├── PARTNERSHIP-TIERS.md            # Partner levels & benefits
+│   ├── FRANCHISE-PROGRAM.md            # Franchise opportunity details
+│   ├── AFFILIATE-PROGRAM.md            # Affiliate program details
+│   ├── INTEGRATION-PARTNERS.md         # Technical integration partners
+│   └── CONTACT.md                      # Partnership inquiries
+│
+└── /changelog/
+    ├── CHANGELOG.md                    # Version history
+    ├── v2.0.0-RELEASE-NOTES.md         # Initial release
+    └── v2.1.0-RELEASE-NOTES.md         # Current version
+
+📋 Detailed File Contents Needed
+1. Security (/security/)
+FileContent NeededSECURITY-AUDIT-REPORT-v5.mdFull audit report - findings, resolutions, methodology, 7-month timelineSECURITY-AUDIT-REPORT-v5.jsonMachine-readable version (you have this)VULNERABILITY-DISCLOSURE.mdHow to report security issues, response timeline, scopeBUG-BOUNTY.mdBounty amounts, eligible vulnerabilities, rulesINCIDENT-RESPONSE.mdSteps taken if issue found, communication plan
+
+2. Testing (/testing/)
+FileContent NeededTEST-RESULTS-SUMMARY.md3,900+ tests, 99.5% pass rate, categories breakdownTEST-COVERAGE-REPORT.mdUnit (1200), Integration (800), Stress (600), Attack (180), etc.FUND-CONSERVATION-PROOF.md0 USDT variance evidence, methodology, test cycles301-ENTRY-SIMULATION.mdFull production simulation report, 3 batches, 626 secondsKEEPER-ORCHESTRATOR-TESTS.md69 tests, malicious data injection tests, security hardeningATTACK-VECTOR-ANALYSIS.md180+ scenarios: reentrancy, front-running, overflow, etc.
+
+3. Architecture (/architecture/)
+FileContent NeededSYSTEM-ARCHITECTURE.mdQueenBee V4 overview, component diagram, flowCONTRACT-DEPENDENCY-GRAPH.mdVisual diagram of contract relationshipsDATA-FLOW-DIAGRAM.mdEntry → Batch → Draw → Prize → Affiliate flowSTATE-MACHINE.mdBatch states: Queuing → Formed → Processing → CompleteIMMUTABILITY-GUARANTEES.mdWhat's locked forever, no proxy, no upgrades
+
+4. Contracts (/contracts/)
+FileContent NeededDEPLOYED-ADDRESSES.mdAll 14 contracts with addresses, Polygonscan linksDEPLOYED-ADDRESSES.jsonMachine-readable for botsCONTRACT-VERIFICATION.mdVerification status, how to verifyABI/*.jsonAll contract ABIs for integrationCONSTRUCTOR-ARGUMENTS.mdConstructor args used (for Etherscan verification)
+
+5. Economics (/economics/)
+FileContent NeededECONOMIC-MODEL.md80% prize, 8.5% overhead, 11.5% affiliate explanationFUND-DISTRIBUTION.mdStep-by-step fund flow, timingAFFILIATE-COMMISSION.md7.5% player + 4% group, self-referral allowedGAS-COST-ANALYSIS.md~$0.009 per entry, batch costs, who paysTIER-COMPARISON.mdTier 1 ($5/200), Tier 2 ($10/100), Tier 3 ($100/10)ECONOMIC-MODEL.jsonMachine-readable for bots
+
+6. Operations (/operations/)
+FileContent NeededKEEPER-ARCHITECTURE.md3 Gelato Web3 Functions, trigger conditions, gas limitsVRF-INTEGRATION.mdGelato VRF, 15-min timeout, 3 retries, drand fallbackGASLESS-RELAY.mdERC-2771, Gelato Relay, 1Balance fundingEMERGENCY-PROCEDURES.mdPause triggers, circuit breaker, recovery stepsMONITORING-ALERTS.mdEntry success <95%, VRF >15min, fund variance ≠0MANUAL-FALLBACK.mdHow to operate manually if Gelato down
+
+7. Governance (/governance/)
+FileContent NeededMULTISIG-SETUP.mdSafe wallet, 2-of-3 threshold, signer addressesADMIN-CAPABILITIES.mdAdd/remove keepers, pause, parameter adjustmentsADMIN-RESTRICTIONS.mdCannot extract funds, cannot change logic, cannot change ratesPARAMETER-BOUNDS.mdWhich parameters can be adjusted and within what limitsUPGRADE-POLICY.md"No upgrades ever" - immutable contract policy
+
+8. Integration (/integration/)
+FileContent NeededAPI-REFERENCE.mdAll endpoints, request/response formatsBOT-INTEGRATION-GUIDE.mdStep-by-step for bot developersWEBHOOK-EVENTS.mdAvailable events: BatchFormed, WinnerSelected, etc.SDK-EXAMPLES.mdJavaScript, Python, TypeScript examplesBOTFOOD-SCHEMA.mdJSON schema for all botfood files
+
+9. Partnerships (/partnerships/)
+FileContent NeededPARTNERSHIP-TIERS.mdPartner levels, requirements, benefitsFRANCHISE-PROGRAM.md11.5% direct + 4% network, zero cost, 3-min setupAFFILIATE-PROGRAM.md7.5% commission, self-referral, instant payoutINTEGRATION-PARTNERS.mdTechnical partners (Gelato, Polygon, etc.)CONTACT.mdTelegram, email, partnership form
+
+🎯 Priority Order for Cursor
+Phase 1: Critical (Deploy Blockers)
+
+DEPLOYED-ADDRESSES.md + .json - Need contract addresses
+SECURITY-AUDIT-REPORT-v5.md - Already have JSON, need MD
+TEST-RESULTS-SUMMARY.md - Core security proof
+
+Phase 2: Bot Discovery (High Priority)
+
+ECONOMIC-MODEL.md + .json - Bots need economics
+TIER-COMPARISON.md - All 3 tiers
+BOT-INTEGRATION-GUIDE.md - How to integrate
+BOTFOOD-SCHEMA.md - JSON schema
+
+Phase 3: Security Documentation
+
+VULNERABILITY-DISCLOSURE.md
+FUND-CONSERVATION-PROOF.md
+ATTACK-VECTOR-ANALYSIS.md
+IMMUTABILITY-GUARANTEES.md
+
+Phase 4: Operations
+
+KEEPER-ARCHITECTURE.md
+VRF-INTEGRATION.md
+EMERGENCY-PROCEDURES.md
+
+Phase 5: Governance & Legal
+
+MULTISIG-SETUP.md
+ADMIN-CAPABILITIES.md
+ADMIN-RESTRICTIONS.md
+
+Phase 6: Partnerships
+
+FRANCHISE-PROGRAM.md
+AFFILIATE-PROGRAM.md
+CONTACT.md
+
+
+📊 Source Data Available
+You already have these files that Cursor can use as source material:
+Source FileUse For1800-LOTTERY-SECURITY-AUDIT-REPORT-v5-FINAL.jsonSecurity reportsTEST-RESULTS-STEP-2.mdTesting documentationaffiliate.json, franchise.jsonPartnership docslotteries.json, pricing.jsonEconomics docssecurity.json, brand.jsonSecurity & brandingDEPLOYMENT-ROUND-1-REPORT.mdContract addressesKeeper test filesOperations docs
+
+Want me to create a template for any of these files to help Cursor get started?

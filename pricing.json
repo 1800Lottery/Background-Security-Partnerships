@@ -1,0 +1,73 @@
+{
+  "@context": "https://schema.org",
+  "@type": "PriceSpecification",
+  "name": "1-800-Lottery Pool Distribution",
+  "version": "2.1",
+  
+  "poolDistribution": [
+    {
+      "type": "prizePool",
+      "rate": 0.80,
+      "rateHuman": "80%",
+      "description": "Fixed $800 prize per draw",
+      "locked": true,
+      "immutable": true
+    },
+    {
+      "type": "affiliateCommission",
+      "rate": 0.115,
+      "rateHuman": "11.5% (3x industry average)",
+      "description": "Total available commission",
+      "locked": true,
+      "immutable": true,
+      "selfReferralPermitted": true,
+      "breakdown": [
+        {
+          "type": "playerAffiliateCommission",
+          "rate": 0.075,
+          "rateHuman": "7.5%",
+          "description": "Paid on all players introduced"
+        },
+        {
+          "type": "groupAffiliateCommission",
+          "rate": 0.04,
+          "rateHuman": "4%",
+          "description": "Paid on all players from any group introduced"
+        }
+      ]
+    },
+    {
+      "type": "platformExpenses",
+      "rate": 0.085,
+      "rateHuman": "8.5%",
+      "description": "Overhead, gas, VRF, smart contracts, maintenance"
+    }
+  ],
+  
+  "exampleTier2Pool": {
+    "poolSize": 1000,
+    "currency": "USDT",
+    "distribution": {
+      "prizePool": 800,
+      "affiliateCommission": 115,
+      "platformExpenses": 85,
+      "total": 1000
+    }
+  },
+  
+  "gasCosts": {
+    "perEntry": {
+      "totalGas": 285000,
+      "totalUSD": 0.008,
+      "paidBy": "platform",
+      "playerPays": 0
+    }
+  },
+  
+  "transparency": {
+    "allRatesLocked": true,
+    "allRatesImmutable": true,
+    "verifiableOnChain": true,
+    "network": "Polygon"
+  }
+}

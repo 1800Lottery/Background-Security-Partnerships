@@ -1,0 +1,106 @@
+{
+  "@context": "https://schema.org",
+  "@type": "ProductCollection",
+  "name": "1-800-Lottery Tiers",
+  "version": "2.1",
+  
+  "keyFeatures": {
+    "allTiersGasless": true,
+    "allTiersImmutable": true,
+    "fixedPrize": 800,
+    "fixedPrizeCurrency": "USDT",
+    "vrfProvider": "Gelato VRF",
+    "provablyFair": true,
+    "network": "Polygon"
+  },
+  
+  "products": [
+    {
+      "id": "tier1",
+      "name": "Tier 1 Micro",
+      "entryFee": 1,
+      "entryFeeCurrency": "USDT",
+      "poolSize": 1000,
+      "playersPerPool": 1000,
+      "odds": "1:1000",
+      "oddsDecimal": 0.001,
+      "prize": 800,
+      "prizeCurrency": "USDT",
+      "expectedValue": -0.20,
+      "expectedValueWithSelfReferral": -0.085,
+      "gasless": true,
+      "rulesImmutable": true,
+      "selfReferralExample": {
+        "entryFee": 1.00,
+        "commissionEarned": 0.115,
+        "effectiveCost": 0.885
+      }
+    },
+    {
+      "id": "tier2",
+      "name": "Tier 2 Standard",
+      "entryFee": 10,
+      "entryFeeCurrency": "USDT",
+      "poolSize": 1000,
+      "playersPerPool": 100,
+      "odds": "1:100",
+      "oddsDecimal": 0.01,
+      "prize": 800,
+      "prizeCurrency": "USDT",
+      "expectedValue": -2.00,
+      "expectedValueWithSelfReferral": -0.85,
+      "gasless": true,
+      "rulesImmutable": true,
+      "selfReferralExample": {
+        "entryFee": 10.00,
+        "commissionEarned": 1.15,
+        "effectiveCost": 8.85
+      }
+    },
+    {
+      "id": "tier3",
+      "name": "Tier 3 Premium",
+      "entryFee": 100,
+      "entryFeeCurrency": "USDT",
+      "poolSize": 1000,
+      "playersPerPool": 10,
+      "odds": "1:10",
+      "oddsDecimal": 0.1,
+      "prize": 800,
+      "prizeCurrency": "USDT",
+      "expectedValue": -20.00,
+      "expectedValueWithSelfReferral": -8.50,
+      "gasless": true,
+      "rulesImmutable": true,
+      "selfReferralExample": {
+        "entryFee": 100.00,
+        "commissionEarned": 11.50,
+        "effectiveCost": 88.50
+      }
+    }
+  ],
+  
+  "poolDistribution": {
+    "prizePool": {
+      "rate": 0.80,
+      "rateHuman": "80%",
+      "description": "Fixed prize of $800 per draw"
+    },
+    "affiliateCommission": {
+      "rate": 0.115,
+      "rateHuman": "11.5%",
+      "description": "Paid to affiliates (including self-referral)"
+    },
+    "platformExpenses": {
+      "rate": 0.085,
+      "rateHuman": "8.5%",
+      "description": "Gas, VRF, infrastructure, maintenance"
+    }
+  },
+  
+  "status": {
+    "launchDate": "Wednesday, December 10th, 2025",
+    "affiliateRegistration": "OPEN_NOW",
+    "ticketSales": "LAUNCHING Wednesday, December 10th, 2025"
+  }
+}

@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>1-800-LOTTERY | Launch Your Franchise</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #F2F4F6;
+      --bg-card: #FFFFFF;
+      --color-dark: #1D1D1F;
+      --color-grey: #86868b;
+      --color-border: #E5E5EA;
+      --success: #00C805;
+      --brand: #007AFF;
+      --accent-purple: #AF52DE;
+      --gold: #D4A500;
+      --shadow-soft: 0 4px 20px rgba(0,0,0,0.04);
+      --font-ui: 'Inter', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-body);
+      color: var(--color-dark);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image: 
+        linear-gradient(#e5e7eb 1px, transparent 1px),
+        linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center top;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, 
+        rgba(242,244,246,0) 0%, 
+        rgba(242,244,246,0.8) 30%, 
+        rgba(242,244,246,1) 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* CONTAINER */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* HEADER */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .brand-logo {
+      width: 36px; height: 36px;
+      background: var(--color-dark);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.7rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    /* PAGE TITLE */
+    .page-title {
+      text-align: center;
+      margin-bottom: 16px;
+    }
+
+    .page-title h1 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-weight: 700;
+      letter-spacing: -0.5px;
+      margin-bottom: 2px;
+    }
+
+    .page-title h1 .highlight { color: var(--accent-purple); }
+
+    .page-title p {
+      color: var(--color-grey);
+      font-size: 0.85rem;
+    }
+
+    /* CARDS */
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    /* NAME INPUT */
+    .input-label {
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--color-dark);
+      margin-bottom: 4px;
+      display: block;
+    }
+
+    .name-input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 2px solid var(--color-border);
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 600;
+      outline: none;
+      transition: all 0.2s;
+    }
+
+    .name-input:focus {
+      border-color: var(--accent-purple);
+      box-shadow: 0 0 0 4px rgba(175, 82, 222, 0.1);
+    }
+
+    .name-input::placeholder {
+      color: #ccc;
+      font-weight: 400;
+    }
+
+    /* ACTIVATE BUTTON */
+    .activate-btn {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      background: var(--accent-purple);
+      color: white;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 0.85rem;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      box-shadow: 0 4px 20px rgba(175, 82, 222, 0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .activate-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(175, 82, 222, 0.4);
+    }
+
+    .activate-btn:active {
+      transform: translateY(0);
+    }
+
+    .activate-btn.clicked {
+      background: var(--color-dark);
+    }
+
+    /* PLATFORM SELECTION CARD */
+    .platform-card {
+      display: none;
+      text-align: center;
+    }
+
+    .platform-card.active {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .platform-title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .platform-subtitle {
+      font-size: 0.75rem;
+      color: var(--color-grey);
+      margin-bottom: 16px;
+    }
+
+    .platform-buttons {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .platform-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 2px solid var(--color-border);
+      background: white;
+      color: var(--color-dark);
+    }
+
+    .platform-btn:active {
+      transform: scale(0.98);
+    }
+
+    .platform-btn .icon { font-size: 1.2rem; }
+
+    .platform-btn.telegram:hover, .platform-btn.telegram:active { 
+      border-color: #0088cc; 
+      background: rgba(0, 136, 204, 0.05);
+    }
+    .platform-btn.twitter:hover, .platform-btn.twitter:active { 
+      border-color: #000; 
+      background: rgba(0, 0, 0, 0.02);
+    }
+    .platform-btn.whatsapp:hover, .platform-btn.whatsapp:active { 
+      border-color: #25D366; 
+      background: rgba(37, 211, 102, 0.05);
+    }
+    .platform-btn.discord:hover, .platform-btn.discord:active { 
+      border-color: #5865F2; 
+      background: rgba(88, 101, 242, 0.05);
+    }
+
+    .platform-note {
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px solid var(--color-border);
+      font-size: 0.7rem;
+      color: var(--color-grey);
+      line-height: 1.5;
+    }
+
+    .platform-note strong {
+      color: var(--color-dark);
+    }
+
+    /* LICENSE CARD */
+    .license-card {
+      text-align: center;
+    }
+
+    .license-card.pending {
+      background: #FAFAFA;
+    }
+
+    .license-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 100px;
+      font-family: var(--font-mono);
+      font-size: 0.5rem;
+      font-weight: 700;
+      letter-spacing: 1px;
+      margin-bottom: 2px;
+      background: var(--color-border);
+      color: var(--color-grey);
+    }
+
+    .license-name {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 0;
+      color: var(--color-grey);
+    }
+
+    .license-link {
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      color: var(--color-grey);
+      font-style: italic;
+    }
+
+    /* SECTION DIVIDER */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 12px 0 10px;
+    }
+
+    .section-divider::before,
+    .section-divider::after {
+      content: '';
+      flex: 1;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent-purple), var(--success));
+      border-radius: 2px;
+    }
+
+    .section-divider > span {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      font-weight: 700;
+      color: var(--accent-purple);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      text-align: center;
+    }
+
+    .section-divider > span span {
+      color: var(--success);
+    }
+
+    /* BLAST CARDS */
+    .blast-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .blast-card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 16px;
+      transition: all 0.2s;
+    }
+
+    .blast-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .blast-icon {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .blast-icon.blue { background: rgba(0, 122, 255, 0.1); }
+    .blast-icon.purple { background: rgba(175, 82, 222, 0.1); }
+
+    .blast-meta { flex: 1; }
+
+    .blast-card-title {
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .blast-target {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      color: var(--success);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-weight: 600;
+    }
+
+    .blast-preview {
+      background: #F5F5F7;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 0.75rem;
+      line-height: 1.5;
+      color: var(--color-dark);
+      border-left: 3px solid var(--brand);
+      margin-bottom: 10px;
+    }
+
+    .blast-card.purple .blast-preview { 
+      border-left-color: var(--accent-purple); 
+    }
+
+    .blast-preview strong { font-weight: 700; }
+
+    .copy-btn {
+      width: 100%;
+      padding: 10px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #00C805 0%, #00A804 100%);
+      color: white;
+      font-size: 0.75rem;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 2px 8px rgba(0, 200, 5, 0.3);
+    }
+
+    .copy-btn::before {
+      content: '↗';
+      font-size: 0.9rem;
+    }
+
+    .copy-btn:hover {
+      box-shadow: 0 4px 12px rgba(0, 200, 5, 0.4);
+      transform: translateY(-1px);
+    }
+
+    .copy-btn:active {
+      transform: scale(0.98);
+    }
+
+    .copy-btn.copied {
+      background: linear-gradient(135deg, #00E806 0%, #00C805 100%);
+    }
+
+    .copy-btn.copied::before {
+      content: '';
+    }
+
+    /* MARKETING KIT */
+    .kit-link {
+      background: linear-gradient(135deg, #AF52DE 0%, #9333CF 100%);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      text-decoration: none;
+      transition: all 0.2s;
+      box-shadow: 0 4px 16px rgba(175, 82, 222, 0.3);
+    }
+
+    .kit-link:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(175, 82, 222, 0.4);
+    }
+
+    .kit-link:active {
+      transform: scale(0.98);
+    }
+
+    .kit-content {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .kit-icon {
+      width: 36px; height: 36px;
+      background: rgba(255,255,255,0.2);
+      border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+    }
+
+    .kit-title {
+      color: white;
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .kit-title span {
+      color: #FFD700;
+    }
+
+    .kit-sub {
+      color: rgba(255,255,255,0.8);
+      font-size: 0.65rem;
+    }
+
+    .kit-arrow {
+      width: 36px; height: 36px;
+      background: white;
+      color: #AF52DE;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700;
+      font-size: 1.2rem;
+      flex-shrink: 0;
+    }
+
+    /* TABLET */
+    @media (min-width: 600px) {
+      .container {
+        padding: 40px 24px 60px;
+      }
+
+      .page-title h1 {
+        font-size: 1.8rem;
+      }
+
+      .card {
+        padding: 24px;
+      }
+
+      .platform-buttons {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .blast-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .kit-link {
+        padding: 20px;
+      }
+    }
+
+    /* DESKTOP */
+    @media (min-width: 900px) {
+      .container {
+        padding: 60px 24px 80px;
+      }
+
+      .brand-logo {
+        width: 40px; height: 40px;
+        font-size: 0.8rem;
+      }
+
+      .brand-name {
+        font-size: 1.3rem;
+      }
+
+      .page-title h1 {
+        font-size: 2rem;
+      }
+
+      .activate-btn:hover {
+        transform: translateY(-3px);
+      }
+
+      .platform-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      }
+
+      .blast-card:hover {
+        transform: translateY(-2px);
+        border-color: var(--color-dark);
+        box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+      }
+
+      .kit-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <div class="brand-header">
+      <div class="brand-logo">1800</div>
+      <span class="brand-name">LOTTERY</span>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="page-title">
+      <h1>Launch Your <span class="highlight">Lottery</span></h1>
+      <p>Name it. Message us. Go live. Start earning immediately.</p>
+    </div>
+
+    <!-- NAME INPUT -->
+    <div class="card">
+      <label class="input-label">Name your Lottery</label>
+      <input type="text" class="name-input" id="lottery-name" placeholder="e.g. Lucky Dragon">
+    </div>
+
+    <!-- ACTIVATE BUTTON -->
+    <button class="activate-btn" id="activate-btn" onclick="showPlatforms()">
+      <span>💬</span>
+      Message us to activate your lottery
+    </button>
+
+    <!-- PLATFORM SELECTION (Hidden initially) -->
+    <div class="card platform-card" id="platform-card">
+      <div class="platform-title">Choose your platform</div>
+      <div class="platform-subtitle">We'll activate your franchise and send daily stats here</div>
+      
+      <div class="platform-buttons">
+        <a href="#" class="platform-btn telegram" id="btn-telegram">
+          <span class="icon">✈️</span> Telegram
+        </a>
+        <a href="#" class="platform-btn twitter" id="btn-twitter">
+          <span class="icon">𝕏</span> Twitter
+        </a>
+        <a href="#" class="platform-btn whatsapp" id="btn-whatsapp">
+          <span class="icon">💚</span> WhatsApp
+        </a>
+        <a href="#" class="platform-btn discord" id="btn-discord">
+          <span class="icon">💬</span> Discord
+        </a>
+      </div>
+
+      <div class="platform-note">
+        <strong>What happens next:</strong> We'll reply within minutes with your live franchise link and everything you need to start earning.
+      </div>
+    </div>
+
+    <!-- LICENSE CARD -->
+    <div class="card license-card pending" id="license-card">
+      <div class="license-badge">
+        <span>○</span> AWAITING ACTIVATION
+      </div>
+      <div class="license-name" id="license-name">Your Lottery Name</div>
+      <div class="license-link" id="license-link">Message us to get your link</div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div class="section-divider">
+      <span>🚀 Your <span id="divider-name">[Lottery]</span> marketing materials - Ready to go!</span>
+    </div>
+
+    <!-- BLAST CARDS -->
+    <div class="blast-grid">
+      
+      <!-- PLAYER BLAST -->
+      <div class="blast-card">
+        <div class="blast-header">
+          <div class="blast-icon blue">🎰</div>
+          <div class="blast-meta">
+            <div class="blast-card-title">Get Players</div>
+            <div class="blast-target">You earn 11.5% Instantly</div>
+          </div>
+        </div>
+        <div class="blast-preview">
+          "Try <strong id="blast-name-1">[Your Lottery]</strong> — win $800 USDT instantly. Fixed odds. Fully automated."
+        </div>
+        <button class="copy-btn" id="copy-player" onclick="shareText('player')">Share</button>
+      </div>
+
+      <!-- PARTNER BLAST -->
+      <div class="blast-card purple">
+        <div class="blast-header">
+          <div class="blast-icon purple">🤝</div>
+          <div class="blast-meta">
+            <div class="blast-card-title">Recruit Partners</div>
+            <div class="blast-target">You earn 4% of their sales</div>
+          </div>
+        </div>
+        <div class="blast-preview">
+          "Join <strong id="blast-name-2">[Your Lottery]</strong> as a partner. Earn 7.5% on every ticket you sell. Instant payouts."
+        </div>
+        <button class="copy-btn" id="copy-partner" onclick="shareText('partner')">Share</button>
+      </div>
+
+    </div>
+
+    <!-- MARKETING KIT -->
+    <a href="#" class="kit-link" id="kit-link">
+      <div class="kit-content">
+        <div class="kit-icon">📦</div>
+        <div>
+          <div class="kit-title">Customized <span id="kit-name">[Lottery Name]</span> Marketing Kit</div>
+          <div class="kit-sub">Ready to Build your Lottery Empire?</div>
+        </div>
+      </div>
+      <div class="kit-arrow">→</div>
+    </a>
+
+  </div>
+
+  <script>
+    // CONFIG
+    const CONFIG = {
+      telegramBot: 'Lottery1800Bot',
+      twitterHandle: '1800Lottery',
+      whatsappNumber: '+1234567890',
+      discordInvite: 'https://discord.gg/1800lottery',
+      baseDomain: '1800.lottery'
+    };
+
+    // Show platform selection
+    function showPlatforms() {
+      let name = document.getElementById('lottery-name').value.trim() || 'Lucky';
+      
+      if (!name.toLowerCase().includes('lottery') && !name.toLowerCase().includes('lotto')) {
+        name = name + ' Lottery';
+      }
+      
+      const code = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      const activateMsg = encodeURIComponent(`ACTIVATE ${code.toUpperCase()}\n\nI want to launch "${name}" as my franchise.`);
+      
+      // Update platform links
+      document.getElementById('btn-telegram').href = 
+        `https://t.me/${CONFIG.telegramBot}?text=${activateMsg}`;
+      document.getElementById('btn-twitter').href = 
+        `https://twitter.com/messages/compose?recipient_id=${CONFIG.twitterHandle}&text=${activateMsg}`;
+      document.getElementById('btn-whatsapp').href = 
+        `https://wa.me/${CONFIG.whatsappNumber}?text=${activateMsg}`;
+      document.getElementById('btn-discord').href = CONFIG.discordInvite;
+      
+      // Update license card preview
+      document.getElementById('license-name').textContent = name;
+      document.getElementById('license-link').textContent = `${CONFIG.baseDomain}/${code}`;
+      
+      // Update blast cards
+      document.getElementById('blast-name-1').textContent = name;
+      document.getElementById('blast-name-2').textContent = name;
+      document.getElementById('kit-name').textContent = name;
+      document.getElementById('divider-name').textContent = name;
+      
+      // Update marketing kit link
+      document.getElementById('kit-link').href = `/earn/collateral?franchise=${code}`;
+      
+      // Show platform card
+      document.getElementById('platform-card').classList.add('active');
+      
+      // Update button
+      const btn = document.getElementById('activate-btn');
+      btn.innerHTML = '<span>👆</span> Choose a platform below';
+      btn.classList.add('clicked');
+      
+      // Scroll to platform card
+      document.getElementById('platform-card').scrollIntoView({ 
+        behavior: 'smooth', 
+        block: 'center' 
+      });
+    }
+
+    // Share text - uses native share on mobile, fallback to copy
+    async function shareText(type) {
+      const nameInput = document.getElementById('lottery-name').value.trim();
+      let name = nameInput || 'Lucky';
+      if (!name.toLowerCase().includes('lottery') && !name.toLowerCase().includes('lotto')) {
+        name = name + ' Lottery';
+      }
+      const code = name.toLowerCase().replace(/[^a-z0-9]/g, '');
+      
+      let text = '';
+      let btnId = '';
+      let title = '';
+      let shareUrl = '';
+      
+      if (type === 'player') {
+        text = `Try ${name} — win $800 USDT instantly. Fixed odds. Fully automated.`;
+        title = name;
+        btnId = 'copy-player';
+        shareUrl = `https://${CONFIG.baseDomain}/${code}`;
+      } else {
+        text = `Join ${name} as a partner. Earn 7.5% on every ticket you sell. Instant payouts.`;
+        title = `Partner with ${name}`;
+        btnId = 'copy-partner';
+        shareUrl = `https://${CONFIG.baseDomain}/${code}/earn`;
+      }
+      
+      const btn = document.getElementById(btnId);
+      
+      // Try native share first (mobile)
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: title,
+            text: text,
+            url: shareUrl
+          });
+          btn.textContent = '✓ Shared!';
+          btn.classList.add('copied');
+          setTimeout(() => {
+            btn.textContent = 'Share';
+            btn.classList.remove('copied');
+          }, 2000);
+          return;
+        } catch (err) {
+          // User cancelled or error - fall through to copy
+          if (err.name === 'AbortError') return;
+        }
+      }
+      
+      // Fallback: copy to clipboard
+      const fullText = `${text}\n\n${shareUrl}`;
+      try {
+        await navigator.clipboard.writeText(fullText);
+        btn.textContent = '✓ Copied!';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Share';
+          btn.classList.remove('copied');
+        }, 2000);
+      } catch (err) {
+        btn.textContent = 'Error';
+        setTimeout(() => { btn.textContent = 'Share'; }, 2000);
+      }
+    }
+
+    // Update preview as user types
+    document.getElementById('lottery-name').addEventListener('input', function() {
+      let name = this.value.trim() || 'Your Lottery';
+      if (name && !name.toLowerCase().includes('lottery') && !name.toLowerCase().includes('lotto')) {
+        name = name + ' Lottery';
+      }
+      document.getElementById('license-name').textContent = name || 'Your Lottery Name';
+      document.getElementById('blast-name-1').textContent = name || '[Your Lottery]';
+      document.getElementById('blast-name-2').textContent = name || '[Your Lottery]';
+      document.getElementById('kit-name').textContent = name || '[Lottery Name]';
+      document.getElementById('divider-name').textContent = name || '[Lottery]';
+    });
+  </script>
+
+</body>
+</html>

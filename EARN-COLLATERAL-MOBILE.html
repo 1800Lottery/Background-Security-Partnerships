@@ -1,0 +1,1067 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>1-800 LOTTERY | Your Marketing Kit</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #F2F4F6;
+      --bg-card: #FFFFFF;
+      --color-dark: #1D1D1F;
+      --color-grey: #86868b;
+      --color-border: #E5E5EA;
+      --success: #00C805;
+      --brand: #007AFF;
+      --accent-purple: #AF52DE;
+      --accent-gold: #D4A500;
+      --shadow-soft: 0 4px 20px rgba(0,0,0,0.04);
+      --font-ui: 'Inter', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html, body {
+      background-color: var(--bg-body);
+      color: var(--color-dark);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-image: 
+        linear-gradient(#e5e7eb 1px, transparent 1px),
+        linear-gradient(90deg, #e5e7eb 1px, transparent 1px);
+      background-size: 40px 40px;
+      background-position: center top;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, 
+        rgba(242,244,246,0) 0%, 
+        rgba(242,244,246,0.8) 30%, 
+        rgba(242,244,246,1) 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* CONTAINER */
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* HEADER */
+    .brand-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .back-btn {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .back-btn:hover { background: #f0f0f0; }
+    .back-btn svg { width: 16px; height: 16px; color: var(--color-dark); }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--color-dark);
+    }
+
+    .brand-logo {
+      width: 32px; height: 32px;
+      background: var(--color-dark);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.6rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: -0.5px;
+    }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      background: rgba(0, 200, 5, 0.1);
+      color: #008a03;
+      padding: 4px 8px;
+      border-radius: 100px;
+      font-weight: 700;
+      display: flex; align-items: center; gap: 4px;
+    }
+
+    .status-dot { 
+      width: 5px; height: 5px; 
+      background: #00C805; 
+      border-radius: 50%; 
+      animation: pulse 1.5s infinite; 
+    }
+
+    /* TICKER */
+    .ticker {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--success);
+      border-radius: 8px;
+      height: 40px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 8px rgba(0, 200, 5, 0.08);
+    }
+
+    .ticker-badge {
+      position: absolute; left: 0; top: 0; bottom: 0; z-index: 10;
+      background: #F5F5F7; 
+      display: flex; align-items: center; 
+      padding: 0 14px 0 8px; gap: 4px;
+      font-weight: 700; font-size: 0.5rem; 
+      color: var(--success);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 0 100%);
+    }
+
+    .live-dot { width: 4px; height: 4px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite; }
+    .ticker-fade-left { position: absolute; left: 85px; width: 20px; height: 100%; background: linear-gradient(90deg, #FFFFFF, transparent); z-index: 5; }
+    .ticker-fade-right { position: absolute; right: 0; width: 20px; height: 100%; background: linear-gradient(270deg, #FFFFFF, transparent); z-index: 5; }
+    .ticker-track { display: flex; animation: scroll 30s linear infinite; padding-left: 100px; width: max-content; }
+    .ticker-track:hover { animation-play-state: paused; }
+    .ticker-item { display: flex; align-items: center; gap: 4px; padding-right: 20px; font-size: 0.6rem; white-space: nowrap; }
+    .ticker-item .emoji { font-size: 0.6rem; }
+    .ticker-item .amount { font-weight: 700; }
+    .ticker-item .amount-prize { color: var(--accent-gold); }
+    .ticker-item .amount-franchise { color: #008a03; }
+    .ticker-item .amount-network { color: var(--accent-purple); }
+    .ticker-item .label { color: var(--color-grey); font-size: 0.55rem; }
+    .ticker-item .wallet { font-family: monospace; opacity: 0.4; font-size: 0.5rem; }
+
+    /* PAGE TITLE */
+    .page-title {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: 10px;
+    }
+
+    /* CODE PILL */
+    .code-pill {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow-soft);
+      width: 100%;
+    }
+
+    .code-badge {
+      background: #F5F5F7;
+      color: var(--success);
+      font-family: var(--font-mono);
+      font-size: 0.6rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 6px;
+      letter-spacing: 1.5px;
+      border: 1px solid var(--color-border);
+    }
+
+    .code-info {
+      font-size: 0.65rem;
+      color: var(--color-grey);
+      line-height: 1.3;
+    }
+
+    .code-info strong {
+      color: var(--color-dark);
+      font-weight: 600;
+    }
+
+    .code-info .gold {
+      color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* SECTION TITLE */
+    .section-title {
+      font-family: var(--font-mono);
+      font-size: 0.55rem;
+      font-weight: 600;
+      color: var(--color-grey);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* QUICK COPY CHIPS */
+    .quick-section { margin-bottom: 16px; }
+
+    .quick-scroll {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      -webkit-overflow-scrolling: touch;
+    }
+    .quick-scroll::-webkit-scrollbar { display: none; }
+
+    .quick-chip {
+      flex-shrink: 0;
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 8px 12px;
+      font-size: 0.65rem;
+      color: var(--color-dark);
+      cursor: pointer;
+      transition: all 0.15s;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+    .quick-chip:hover { border-color: var(--success); background: rgba(0,200,5,0.05); }
+    .quick-chip:active { transform: scale(0.97); }
+    .quick-chip.copied { background: var(--success); border-color: var(--success); color: white; }
+
+    /* COPY BLOCKS */
+    .copy-blocks { display: flex; flex-direction: column; gap: 8px; margin-bottom: 16px; }
+
+    .copy-block {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      transition: all 0.2s;
+    }
+    .copy-block:hover { border-color: #ccc; }
+
+    .copy-block-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      cursor: pointer;
+      gap: 8px;
+    }
+
+    .copy-block-left { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
+
+    .copy-block-icon {
+      width: 28px; height: 28px;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+    .copy-block-icon.holiday { background: rgba(212,165,0,0.12); }
+    .copy-block-icon.trust { background: rgba(175,82,222,0.12); }
+    .copy-block-icon.quick { background: rgba(0,200,5,0.12); }
+
+    .copy-block-info { flex: 1; min-width: 0; }
+    .copy-block-title { font-family: var(--font-display); font-size: 0.75rem; font-weight: 600; color: var(--color-dark); }
+    .copy-block-preview { font-size: 0.6rem; color: var(--color-grey); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    .copy-block-actions { display: flex; gap: 4px; }
+
+    .action-btn {
+      width: 32px; height: 32px;
+      border-radius: 6px;
+      border: 1px solid var(--color-border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: all 0.15s;
+    }
+    .action-btn:hover { background: #f5f5f5; }
+    .action-btn.copy-btn:hover { border-color: var(--color-grey); }
+    .action-btn.share-btn { 
+      background: linear-gradient(135deg, #00C805 0%, #00A804 100%);
+      border-color: #00A804;
+      color: white;
+    }
+    .action-btn.share-btn:hover { 
+      box-shadow: 0 2px 8px rgba(0, 200, 5, 0.3);
+    }
+    .action-btn.copied { background: var(--success); border-color: var(--success); color: white; }
+
+    .expand-btn {
+      width: 24px; height: 24px;
+      border-radius: 4px;
+      background: #f0f0f0;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .expand-btn svg { width: 12px; height: 12px; color: var(--color-grey); transition: transform 0.2s; }
+    .copy-block.expanded .expand-btn svg { transform: rotate(180deg); }
+
+    .copy-block-content { display: none; padding: 0 12px 12px; }
+    .copy-block.expanded .copy-block-content { display: block; }
+
+    .copy-full-text {
+      background: #F8F9FA;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-size: 0.7rem;
+      color: var(--color-dark);
+      line-height: 1.6;
+      white-space: pre-wrap;
+      border-left: 3px solid var(--success);
+    }
+    .copy-full-text .hl { color: var(--accent-gold); font-weight: 600; }
+    .copy-full-text .brand-hl { 
+      font-weight: 700; 
+      color: var(--color-dark);
+      background: linear-gradient(135deg, rgba(0,200,5,0.1), rgba(0,200,5,0.05));
+      padding: 1px 5px;
+      border-radius: 3px;
+      border: 1px solid rgba(0,200,5,0.2);
+    }
+    .copy-full-text .embedded-code {
+      background: rgba(0,200,5,0.15);
+      color: #008a03;
+      padding: 1px 4px;
+      border-radius: 3px;
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+    }
+
+    /* IMAGE GALLERY */
+    .image-section { margin-bottom: 16px; }
+
+    .image-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+
+    .image-card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .image-card:hover { border-color: #ccc; transform: translateY(-2px); }
+
+    .image-thumb {
+      aspect-ratio: 1 / 1;
+      background: linear-gradient(135deg, #f5f5f5, #eee);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .image-thumb-logo { font-size: 0.7rem; font-weight: 700; margin-bottom: 4px; }
+    .image-thumb-headline { font-family: var(--font-display); font-size: 1rem; font-weight: 700; color: var(--accent-gold); }
+    .image-thumb-link { 
+      font-family: var(--font-mono); 
+      font-size: 0.5rem; 
+      color: var(--color-dark); 
+      background: rgba(255,255,255,0.9);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-top: 8px;
+    }
+    .image-thumb-link strong { color: var(--success); }
+    .image-size-badge { position: absolute; top: 6px; right: 6px; background: rgba(0,0,0,0.6); color: white; font-family: var(--font-mono); font-size: 0.45rem; padding: 2px 5px; border-radius: 4px; }
+
+    .image-card-footer { padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; }
+    .image-card-name { font-size: 0.65rem; font-weight: 600; color: var(--color-dark); }
+    .image-card-actions { display: flex; gap: 4px; }
+
+    .img-action-btn {
+      width: 26px; height: 26px;
+      border-radius: 5px;
+      border: 1px solid var(--color-border);
+      background: var(--bg-card);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.6rem;
+      transition: all 0.15s;
+    }
+    .img-action-btn:hover { background: #f5f5f5; }
+    .img-action-btn.share-img-btn {
+      background: linear-gradient(135deg, #00C805 0%, #00A804 100%);
+      border-color: #00A804;
+      color: white;
+      width: 32px;
+      height: 26px;
+    }
+    .img-action-btn.share-img-btn:hover {
+      box-shadow: 0 2px 8px rgba(0, 200, 5, 0.3);
+    }
+
+    /* UPSELL */
+    .upsell-strip {
+      background: linear-gradient(135deg, rgba(175,82,222,0.08), rgba(212,165,0,0.06));
+      border: 1px solid rgba(175,82,222,0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .upsell-info { flex: 1; }
+    .upsell-title { font-family: var(--font-display); font-size: 0.8rem; font-weight: 700; color: var(--color-dark); margin-bottom: 2px; }
+    .upsell-title span { color: var(--accent-gold); }
+    .upsell-desc { font-size: 0.6rem; color: var(--color-grey); }
+    .upsell-desc .g { color: var(--success); font-weight: 600; }
+    .upsell-desc .p { color: var(--accent-purple); font-weight: 600; }
+
+    .upsell-btn {
+      background: linear-gradient(135deg, #AF52DE 0%, #9333CF 100%);
+      color: white;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-family: var(--font-display);
+      font-size: 0.7rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s;
+      box-shadow: 0 2px 8px rgba(175, 82, 222, 0.3);
+    }
+    .upsell-btn:hover { transform: translateY(-1px); }
+
+    /* FOOTER */
+    .footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 0;
+      border-top: 1px solid var(--color-border);
+    }
+
+    .footer-links { display: flex; justify-content: center; align-items: center; gap: 12px; }
+    .footer-link { font-family: var(--font-mono); font-size: 0.6rem; color: var(--color-grey); text-decoration: none; }
+    .footer-link:hover { color: var(--color-dark); }
+    .footer-divider { color: var(--color-border); font-size: 0.6rem; }
+
+    /* TOAST */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--success);
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 0.75rem;
+      opacity: 0;
+      transition: all 0.25s;
+      pointer-events: none;
+      z-index: 1000;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ANIMATIONS */
+    @keyframes scroll { 
+      0% { transform: translateX(0); } 
+      100% { transform: translateX(-50%); } 
+    }
+    @keyframes pulse { 
+      0%, 100% { opacity: 1; } 
+      50% { opacity: 0.4; } 
+    }
+
+    /* TABLET (600px+) */
+    @media (min-width: 600px) {
+      .container {
+        padding: 24px 24px 60px;
+      }
+
+      .brand-logo {
+        width: 36px; height: 36px;
+        font-size: 0.7rem;
+      }
+
+      .brand-name {
+        font-size: 1.1rem;
+      }
+
+      .ticker {
+        height: 44px;
+      }
+
+      .code-badge {
+        font-size: 0.65rem;
+        padding: 6px 12px;
+      }
+
+      .code-info {
+        font-size: 0.7rem;
+      }
+
+      .copy-block-title {
+        font-size: 0.8rem;
+      }
+    }
+
+    /* DESKTOP (900px+) */
+    @media (min-width: 900px) {
+      .container {
+        padding: 40px 24px 80px;
+      }
+
+      .code-pill:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      }
+
+      .copy-block:hover {
+        box-shadow: 0 4px 16px rgba(0,0,0,0.06);
+      }
+
+      .image-card:hover {
+        box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="brand-header">
+      <div class="header-left">
+        <button class="back-btn" onclick="history.back()">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M19 12H5M12 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <a href="/" class="brand">
+          <div class="brand-logo">1800</div>
+          <span class="brand-name">LOTTERY</span>
+        </a>
+      </div>
+      <div class="status-badge">
+        <div class="status-dot"></div>
+        LIVE
+      </div>
+    </header>
+
+    <!-- TICKER -->
+    <div class="ticker">
+      <div class="ticker-badge">
+        <div class="live-dot"></div> 
+        Live Payouts
+      </div>
+      <div class="ticker-fade-left"></div>
+      <div class="ticker-fade-right"></div>
+      <div class="ticker-track">
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x7f...9c2d</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x4a...1e8f</span></div>
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x9d...5b7a</span></div>
+        <div class="ticker-item"><span class="emoji">💎</span><span class="amount amount-network">$4.00</span><span class="label">Network</span><span class="wallet">0x2e...6c4f</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x5f...3d9e</span></div>
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x7f...9c2d</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x4a...1e8f</span></div>
+        <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x9d...5b7a</span></div>
+        <div class="ticker-item"><span class="emoji">💎</span><span class="amount amount-network">$4.00</span><span class="label">Network</span><span class="wallet">0x2e...6c4f</span></div>
+        <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-franchise">$11.50</span><span class="label">Franchise</span><span class="wallet">0x5f...3d9e</span></div>
+      </div>
+    </div>
+
+    <!-- PAGE TITLE -->
+    <div class="page-title">Your Customized Marketing Kit</div>
+
+    <!-- CODE PILL -->
+    <div class="code-pill">
+      <div class="code-badge">K7X9M2</div>
+      <div class="code-info"><strong>Copy · Share · Earn Instantly</strong> — your wallet earns <span class="gold">7.5%</span> of <strong>your sales</strong></div>
+    </div>
+
+    <!-- QUICK COPY -->
+    <div class="quick-section">
+      <div class="section-title">⚡ Quick Copy — tap to copy & share · your link included</div>
+      <div class="quick-scroll">
+        <div class="quick-chip" data-copy="Win $800 USDT on 1-800-Lottery. Provably fair. Instant payout. 1-800-lottery.com/K7X9M2">💰 $800 Prize</div>
+        <div class="quick-chip" data-copy="🎄 Need holiday cash? Win $800 USDT on 1-800-Lottery. 1-800-lottery.com/K7X9M2">🎄 Holiday</div>
+        <div class="quick-chip" data-copy="No humans. No bans. $800 USDT prizes on 1-800-Lottery. 1-800-lottery.com/K7X9M2">🔒 No Humans</div>
+        <div class="quick-chip" data-copy="math > trust. 1-800-Lottery is 100% on-chain. $800 prizes. 1-800-lottery.com/K7X9M2">🧮 Math > Trust</div>
+        <div class="quick-chip" data-copy="Pick your odds on 1-800-Lottery: $1, $10, or $100. Same $800 prize. 1-800-lottery.com/K7X9M2">🎯 Pick Odds</div>
+      </div>
+    </div>
+
+    <!-- COPY BLOCKS -->
+    <div class="section-title">📝 Choose your messages to share — your link included</div>
+    <div class="copy-blocks">
+      
+      <!-- Holiday Cash Boost -->
+      <div class="copy-block" data-full="🎄 Need extra cash for the holidays?
+
+Don't wait for a bonus. Win it with 1-800-Lottery.
+
+✅ Prize: $800 USDT — paid instantly
+✅ Odds: Fixed & fair — you choose your tier
+✅ Security: 100% blockchain verified
+
+No signups. No humans. No waiting.
+
+👉 1-800-lottery.com/K7X9M2">
+        <div class="copy-block-header">
+          <div class="copy-block-left">
+            <div class="copy-block-icon holiday">🎄</div>
+            <div class="copy-block-info">
+              <div class="copy-block-title">Holiday Cash Boost</div>
+              <div class="copy-block-preview">Need extra cash for the holidays? Win it.</div>
+            </div>
+          </div>
+          <div class="copy-block-actions">
+            <button class="action-btn copy-btn" onclick="copyBlock(event, this)" title="Copy">📋</button>
+            <button class="action-btn share-btn" onclick="shareBlock(event, this)" title="Share">↗</button>
+            <button class="expand-btn" onclick="toggleExpand(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="copy-block-content">
+          <div class="copy-full-text">🎄 Need extra cash for the holidays?
+
+Don't wait for a bonus. Win it with <span class="brand-hl">1-800-Lottery</span>.
+
+✅ Prize: <span class="hl">$800 USDT</span> — paid instantly
+✅ Odds: Fixed & fair — you choose your tier
+✅ Security: 100% blockchain verified
+
+No signups. No humans. No waiting.
+
+👉 1-800-lottery.com/<span class="embedded-code">K7X9M2</span></div>
+        </div>
+      </div>
+
+      <!-- Holiday Drop -->
+      <div class="copy-block" data-full="🎁 The $800 USDT Holiday Drop is live on 1-800-Lottery.
+
+What would you do with an extra $800 right now?
+
+✅ Winners picked by Gelato VRF — verifiable randomness
+✅ Smart contracts hold the money — uncheatable
+✅ Winnings hit your wallet in seconds — instant
+
+No catch. Just math.
+
+👉 1-800-lottery.com/K7X9M2">
+        <div class="copy-block-header">
+          <div class="copy-block-left">
+            <div class="copy-block-icon holiday">🎁</div>
+            <div class="copy-block-info">
+              <div class="copy-block-title">Holiday Drop</div>
+              <div class="copy-block-preview">The $800 USDT Holiday Drop is live.</div>
+            </div>
+          </div>
+          <div class="copy-block-actions">
+            <button class="action-btn copy-btn" onclick="copyBlock(event, this)" title="Copy">📋</button>
+            <button class="action-btn share-btn" onclick="shareBlock(event, this)" title="Share">↗</button>
+            <button class="expand-btn" onclick="toggleExpand(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="copy-block-content">
+          <div class="copy-full-text">🎁 The <span class="hl">$800 USDT</span> Holiday Drop is live on <span class="brand-hl">1-800-Lottery</span>.
+
+What would you do with an extra $800 right now?
+
+✅ Winners picked by Gelato VRF — verifiable randomness
+✅ Smart contracts hold the money — uncheatable
+✅ Winnings hit your wallet in seconds — instant
+
+No catch. Just math.
+
+👉 1-800-lottery.com/<span class="embedded-code">K7X9M2</span></div>
+        </div>
+      </div>
+
+      <!-- Code is King -->
+      <div class="copy-block" data-full="👑 Stop playing rigged lottery games.
+
+Traditional casinos use black box algorithms. You can't see the code. You can't trust the odds.
+
+1-800-Lottery is different:
+
+✅ Code is law — 100% on-chain execution
+✅ VRF selection — Gelato verifiable randomness
+✅ No humans — can't ban you, can't freeze payouts
+
+math > trust
+
+👉 1-800-lottery.com/K7X9M2">
+        <div class="copy-block-header">
+          <div class="copy-block-left">
+            <div class="copy-block-icon trust">👑</div>
+            <div class="copy-block-info">
+              <div class="copy-block-title">Code is King</div>
+              <div class="copy-block-preview">Stop playing rigged lottery games.</div>
+            </div>
+          </div>
+          <div class="copy-block-actions">
+            <button class="action-btn copy-btn" onclick="copyBlock(event, this)" title="Copy">📋</button>
+            <button class="action-btn share-btn" onclick="shareBlock(event, this)" title="Share">↗</button>
+            <button class="expand-btn" onclick="toggleExpand(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="copy-block-content">
+          <div class="copy-full-text">👑 Stop playing rigged lottery games.
+
+Traditional casinos use black box algorithms. You can't see the code. You can't trust the odds.
+
+<span class="brand-hl">1-800-Lottery</span> is different:
+
+✅ Code is law — 100% on-chain execution
+✅ VRF selection — Gelato verifiable randomness
+✅ No humans — can't ban you, can't freeze payouts
+
+math > trust
+
+👉 1-800-lottery.com/<span class="embedded-code">K7X9M2</span></div>
+        </div>
+      </div>
+
+      <!-- No Humans -->
+      <div class="copy-block" data-full="🔒 No humans. No bans. Just $800 USDT prizes.
+
+1-800-Lottery is fully automated:
+
+✅ Executed by smart contract
+✅ Randomized by Gelato VRF
+✅ Paid instantly to your wallet
+
+We literally cannot stop your payout.
+
+👉 1-800-lottery.com/K7X9M2">
+        <div class="copy-block-header">
+          <div class="copy-block-left">
+            <div class="copy-block-icon trust">🔒</div>
+            <div class="copy-block-info">
+              <div class="copy-block-title">No Humans</div>
+              <div class="copy-block-preview">No humans. No bans. Just $800 USDT prizes.</div>
+            </div>
+          </div>
+          <div class="copy-block-actions">
+            <button class="action-btn copy-btn" onclick="copyBlock(event, this)" title="Copy">📋</button>
+            <button class="action-btn share-btn" onclick="shareBlock(event, this)" title="Share">↗</button>
+            <button class="expand-btn" onclick="toggleExpand(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="copy-block-content">
+          <div class="copy-full-text">🔒 No humans. No bans. Just <span class="hl">$800 USDT</span> prizes.
+
+<span class="brand-hl">1-800-Lottery</span> is fully automated:
+
+✅ Executed by smart contract
+✅ Randomized by Gelato VRF
+✅ Paid instantly to your wallet
+
+We literally cannot stop your payout.
+
+👉 1-800-lottery.com/<span class="embedded-code">K7X9M2</span></div>
+        </div>
+      </div>
+
+      <!-- Choose Your Chances -->
+      <div class="copy-block" data-full="🎯 Choose your winning chances on 1-800-Lottery.
+
+Same $800 USDT prize. You pick your odds:
+
+✅ $1 entry → 1 in 1000 chance
+✅ $10 entry → 1 in 100 chance
+✅ $100 entry → 1 in 10 chance
+
+No email. No KYC. No pending withdrawals.
+
+👉 1-800-lottery.com/K7X9M2">
+        <div class="copy-block-header">
+          <div class="copy-block-left">
+            <div class="copy-block-icon quick">🎯</div>
+            <div class="copy-block-info">
+              <div class="copy-block-title">Choose Your Chances</div>
+              <div class="copy-block-preview">Same $800 prize. You pick your odds.</div>
+            </div>
+          </div>
+          <div class="copy-block-actions">
+            <button class="action-btn copy-btn" onclick="copyBlock(event, this)" title="Copy">📋</button>
+            <button class="action-btn share-btn" onclick="shareBlock(event, this)" title="Share">↗</button>
+            <button class="expand-btn" onclick="toggleExpand(this)">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+          </div>
+        </div>
+        <div class="copy-block-content">
+          <div class="copy-full-text">🎯 Choose your winning chances on <span class="brand-hl">1-800-Lottery</span>.
+
+Same <span class="hl">$800 USDT</span> prize. You pick your odds:
+
+✅ $1 entry → 1 in 1000 chance
+✅ $10 entry → 1 in 100 chance
+✅ $100 entry → 1 in 10 chance
+
+No email. No KYC. No pending withdrawals.
+
+👉 1-800-lottery.com/<span class="embedded-code">K7X9M2</span></div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- IMAGES -->
+    <div class="image-section">
+      <div class="section-title">🖼️ Share Images — your link embedded</div>
+      <div class="image-grid">
+        <div class="image-card">
+          <div class="image-thumb">
+            <div class="image-size-badge">1080²</div>
+            <div class="image-thumb-logo">🎄 1-800</div>
+            <div class="image-thumb-headline">WIN $800</div>
+            <div class="image-thumb-link">1-800-lottery.com/<strong>K7X9M2</strong></div>
+          </div>
+          <div class="image-card-footer">
+            <div class="image-card-name">Holiday</div>
+            <div class="image-card-actions">
+              <button class="img-action-btn share-img-btn" onclick="shareImage(this, 'holiday')" title="Share">↗</button>
+            </div>
+          </div>
+        </div>
+        <div class="image-card">
+          <div class="image-thumb">
+            <div class="image-size-badge">1080²</div>
+            <div class="image-thumb-logo">👑 1-800</div>
+            <div class="image-thumb-headline">MATH > TRUST</div>
+            <div class="image-thumb-link">1-800-lottery.com/<strong>K7X9M2</strong></div>
+          </div>
+          <div class="image-card-footer">
+            <div class="image-card-name">Trust</div>
+            <div class="image-card-actions">
+              <button class="img-action-btn share-img-btn" onclick="shareImage(this, 'trust')" title="Share">↗</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- UPSELL -->
+    <div class="upsell-strip">
+      <div class="upsell-info">
+        <div class="upsell-title">Want to <span>own</span> a lottery?</div>
+        <div class="upsell-desc">You earn <span class="g">7.5%</span>. Franchise owners earn <span class="p">11.5%</span> + network.</div>
+      </div>
+      <button class="upsell-btn" onclick="window.location.href='/own'">Own →</button>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="/about" class="footer-link">About</a>
+        <span class="footer-divider">|</span>
+        <a href="/protection" class="footer-link">Player Protection</a>
+        <span class="footer-divider">|</span>
+        <a href="/proof" class="footer-link">Proof of Payments</a>
+      </div>
+    </footer>
+
+  </div>
+
+  <div class="toast" id="toast">Copied!</div>
+
+  <script>
+    // CONFIG
+    const CONFIG = {
+      userCode: 'K7X9M2',
+      baseDomain: '1-800-lottery.com'
+    };
+
+    // Quick chip copy
+    document.querySelectorAll('.quick-chip').forEach(chip => {
+      chip.addEventListener('click', async function() {
+        const text = this.dataset.copy;
+        
+        // Try native share first
+        if (navigator.share) {
+          try {
+            await navigator.share({ text: text });
+            this.classList.add('copied');
+            showToast('Shared!');
+            setTimeout(() => this.classList.remove('copied'), 1500);
+            return;
+          } catch (err) {
+            if (err.name === 'AbortError') return;
+          }
+        }
+        
+        // Fallback to copy
+        await navigator.clipboard.writeText(text);
+        this.classList.add('copied');
+        showToast('Copied with your link!');
+        setTimeout(() => this.classList.remove('copied'), 1500);
+      });
+    });
+
+    // Copy block
+    async function copyBlock(e, btn) {
+      e.stopPropagation();
+      const block = btn.closest('.copy-block');
+      const text = block.dataset.full;
+      
+      await navigator.clipboard.writeText(text);
+      btn.classList.add('copied');
+      btn.textContent = '✓';
+      showToast('Copied with your link!');
+      setTimeout(() => {
+        btn.classList.remove('copied');
+        btn.textContent = '📋';
+      }, 1500);
+    }
+
+    // Share block - Web Share API
+    async function shareBlock(e, btn) {
+      e.stopPropagation();
+      const block = btn.closest('.copy-block');
+      const text = block.dataset.full;
+      
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: text });
+          btn.classList.add('copied');
+          btn.textContent = '✓';
+          showToast('Shared!');
+          setTimeout(() => {
+            btn.classList.remove('copied');
+            btn.textContent = '↗';
+          }, 1500);
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            // Fallback to copy
+            await navigator.clipboard.writeText(text);
+            showToast('Copied with your link!');
+          }
+        }
+      } else {
+        // Desktop fallback - copy
+        await navigator.clipboard.writeText(text);
+        btn.classList.add('copied');
+        btn.textContent = '✓';
+        showToast('Copied with your link!');
+        setTimeout(() => {
+          btn.classList.remove('copied');
+          btn.textContent = '↗';
+        }, 1500);
+      }
+    }
+
+    // Share image - will share actual personalized image from backend
+    async function shareImage(btn, type) {
+      // In production, fetch the personalized image from:
+      // /api/images/{type}?code={CONFIG.userCode}
+      const imageUrls = {
+        holiday: '/api/images/holiday?code=' + CONFIG.userCode,
+        trust: '/api/images/trust?code=' + CONFIG.userCode
+      };
+      
+      // For now, share with caption (backend will provide actual images)
+      const captions = {
+        holiday: '🎄 Make it rain this holiday! Win $800 USDT on 1-800-Lottery. ' + CONFIG.baseDomain + '/' + CONFIG.userCode,
+        trust: '👑 Stop playing rigged games. 1-800-Lottery is 100% on-chain. ' + CONFIG.baseDomain + '/' + CONFIG.userCode
+      };
+      
+      const text = captions[type];
+      
+      if (navigator.share) {
+        try {
+          // When backend ready, share with files:
+          // await navigator.share({ files: [imageFile], text: text });
+          await navigator.share({ text: text });
+          showToast('Shared!');
+        } catch (err) {
+          if (err.name !== 'AbortError') {
+            await navigator.clipboard.writeText(text);
+            showToast('Caption copied!');
+          }
+        }
+      } else {
+        await navigator.clipboard.writeText(text);
+        showToast('Caption copied!');
+      }
+    }
+
+    // Toggle expand
+    function toggleExpand(btn) {
+      const block = btn.closest('.copy-block');
+      block.classList.toggle('expanded');
+    }
+
+    // Toast
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+  </script>
+</body>
+</html>

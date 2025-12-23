@@ -1,0 +1,323 @@
+{
+  "@context": "https://schema.org",
+  "@type": "APIReference",
+  "name": "1800-Lottery Bot API",
+  "version": "2.3",
+  "description": "Complete API specification for bot integration with 1800-Lottery",
+  
+  "baseUrl": "https://api.1800lottery.com/v1",
+  "authentication": {
+    "type": "API_KEY",
+    "header": "X-API-Key",
+    "registration": "POST /auth/register",
+    "free": true,
+    "rateLimit": "1000 requests/minute"
+  },
+  
+  "endpoints": {
+    "lottery": {
+      "info": {
+        "method": "GET",
+        "path": "/lottery/info",
+        "description": "Get current lottery status and next draw info",
+        "auth": false,
+        "response": {
+          "currentBatch": "number",
+          "queueSize": "number", 
+          "nextDrawEstimate": "ISO8601",
+          "entryFee": "number",
+          "prizeAmount": "number",
+          "odds": "string"
+        }
+      },
+      "enter": {
+        "method": "POST", 
+        "path": "/lottery/enter",
+        "description": "Submit lottery entry (gasless)",
+        "auth": true,
+        "body": {
+          "player": "0x... (wallet address)",
+          "individualAffiliate": "0x... (optional)",
+          "groupAffiliate": "0x... (optional)",
+          "signature": "EIP-712 signature"
+        },
+        "response": {
+          "success": "boolean",
+          "transactionHash": "string",
+          "entryId": "string",
+          "batchId": "number",
+          "position": "number"
+        }
+      },
+      "status": {
+        "method": "GET",
+        "path": "/lottery/entry/{entryId}",
+        "description": "Check entry status and results",
+        "auth": false,
+        "response": {
+          "status": "pending|processing|completed",
+          "batchId": "number",
+          "winner": "boolean",
+          "prizeAmount": "number",
+          "transactionHash": "string"
+        }
+      }
+    },
+    
+    "affiliate": {
+      "register": {
+        "method": "POST",
+        "path": "/affiliate/register", 
+        "description": "Register as affiliate (instant approval)",
+        "auth": true,
+        "body": {
+          "wallet": "0x... (payout address)",
+          "name": "string (optional)",
+          "telegram": "string (optional)"
+        },
+        "response": {
+          "affiliateId": "string",
+          "referralLink": "string", 
+          "commissionRate": "0.075",
+          "status": "active"
+        }
+      },
+      "earnings": {
+        "method": "GET",
+        "path": "/affiliate/{id}/earnings",
+        "description": "Get affiliate earnings and statistics",
+        "auth": true,
+        "response": {
+          "totalEarnings": "number",
+          "pendingEarnings": "number",
+          "totalReferrals": "number",
+          "thisMonth": "number",
+          "commissionRate": "0.075",
+          "payoutAddress": "0x..."
+        }
+      },
+      "referrals": {
+        "method": "GET", 
+        "path": "/affiliate/{id}/referrals",
+        "description": "List affiliate referrals and commissions",
+        "auth": true,
+        "response": {
+          "referrals": [
+            {
+              "entryId": "string",
+              "player": "0x...",
+              "entryFee": "number",
+              "commission": "number", 
+              "paidAt": "ISO8601",
+              "transactionHash": "string"
+            }
+          ]
+        }
+      }
+    },
+    
+    "franchise": {
+      "register": {
+        "method": "POST",
+        "path": "/franchise/register",
+        "description": "Register franchise (3-minute setup)",
+        "auth": true,
+        "body": {
+          "wallet": "0x... (owner address)",
+          "name": "string (franchise name)",
+          "domain": "string (optional custom domain)",
+          "branding": "object (colors, logo, etc)"
+        },
+        "response": {
+          "franchiseId": "string",
+          "franchiseCode": "string",
+          "brandedUrl": "string",
+          "maxCommission": "0.115",
+          "status": "active"
+        }
+      },
+      "earnings": {
+        "method": "GET",
+        "path": "/franchise/{id}/earnings", 
+        "description": "Get franchise earnings breakdown",
+        "auth": true,
+        "response": {
+          "totalEarnings": "number",
+          "individualCommissions": "number",
+          "groupCommissions": "number", 
+          "totalAffiliates": "number",
+          "activeAffiliates": "number",
+          "thisMonth": "number"
+        }
+      },
+      "affiliates": {
+        "method": "GET",
+        "path": "/franchise/{id}/affiliates",
+        "description": "List franchise affiliates",
+        "auth": true,
+        "response": {
+          "affiliates": [
+            {
+              "affiliateId": "string",
+              "wallet": "0x...",
+              "totalEarnings": "number",
+              "referrals": "number",
+              "joinedAt": "ISO8601",
+              "status": "active"
+            }
+          ]
+        }
+      }
+    },
+    
+    "analytics": {
+      "stats": {
+        "method": "GET",
+        "path": "/analytics/stats",
+        "description": "Public lottery statistics",
+        "auth": false,
+        "response": {
+          "totalPrizesAwarded": "number",
+          "totalPlayers": "number",
+          "totalBatches": "number",
+          "averageBatchTime": "number",
+          "currentTier": "object",
+          "last24h": "object"
+        }
+      },
+      "recent": {
+        "method": "GET", 
+        "path": "/analytics/recent",
+        "description": "Recent winners and activity",
+        "auth": false,
+        "response": {
+          "recentWinners": [
+            {
+              "batchId": "number",
+              "winner": "0x... (anonymized)",
+              "prize": "number",
+              "timestamp": "ISO8601"
+            }
+          ],
+          "recentEntries": "number",
+          "queueStatus": "object"
+        }
+      }
+    }
+  },
+  
+  "webhooks": {
+    "description": "Real-time event notifications for bots",
+    "setup": "POST /webhooks/register",
+    "events": {
+      "batch.formed": {
+        "description": "New batch formed and ready for draw",
+        "payload": {
+          "batchId": "number",
+          "entries": "number",
+          "totalValue": "number",
+          "estimatedDrawTime": "ISO8601"
+        }
+      },
+      "batch.completed": {
+        "description": "Batch draw completed with winner",
+        "payload": {
+          "batchId": "number", 
+          "winner": "0x...",
+          "prize": "number",
+          "randomness": "string",
+          "transactionHash": "string"
+        }
+      },
+      "affiliate.commission": {
+        "description": "Affiliate commission paid",
+        "payload": {
+          "affiliateId": "string",
+          "entryId": "string", 
+          "commission": "number",
+          "transactionHash": "string"
+        }
+      },
+      "entry.confirmed": {
+        "description": "Entry confirmed and added to queue",
+        "payload": {
+          "entryId": "string",
+          "player": "0x...",
+          "batchId": "number",
+          "position": "number"
+        }
+      }
+    }
+  },
+  
+  "sdkExamples": {
+    "javascript": {
+      "install": "npm install @1800lottery/sdk",
+      "example": "const lottery = new Lottery1800(apiKey); await lottery.enter(player, affiliates);"
+    },
+    "python": {
+      "install": "pip install lottery1800",
+      "example": "from lottery1800 import Client; client = Client(api_key); client.enter(player, affiliates)"
+    },
+    "curl": {
+      "example": "curl -X POST https://api.1800lottery.com/v1/lottery/enter -H 'X-API-Key: YOUR_KEY' -d '{\"player\":\"0x...\"}'"
+    }
+  },
+  
+  "errorCodes": {
+    "400": "Bad Request - Invalid parameters",
+    "401": "Unauthorized - Invalid API key", 
+    "403": "Forbidden - Rate limit exceeded",
+    "404": "Not Found - Resource not found",
+    "409": "Conflict - Entry already exists",
+    "422": "Unprocessable - Invalid signature",
+    "429": "Too Many Requests - Rate limited",
+    "500": "Internal Server Error - System error"
+  },
+  
+  "rateLimits": {
+    "default": "1000 requests/minute",
+    "entry": "100 entries/minute per wallet",
+    "registration": "10 registrations/minute",
+    "analytics": "Unlimited (cached data)"
+  },
+  
+  "realTimeData": {
+    "websocket": "wss://ws.1800lottery.com/v1",
+    "channels": [
+      "lottery.queue",
+      "lottery.draws", 
+      "affiliate.earnings",
+      "franchise.activity"
+    ]
+  },
+  
+  "contractAddresses": {
+    "network": "Polygon Mainnet",
+    "chainId": 137,
+    "contracts": {
+      "EntryGate": "0x[TO_BE_DEPLOYED]",
+      "BatchProcessor": "0x[TO_BE_DEPLOYED]", 
+      "DrawManager": "0x[TO_BE_DEPLOYED]",
+      "VRFSelector": "0x[TO_BE_DEPLOYED]",
+      "PrizeManager": "0x[TO_BE_DEPLOYED]",
+      "AffiliateManager": "0x[TO_BE_DEPLOYED]",
+      "USDT": "0xc2132D05D31c914a87C6611C10748AEb04B58e8F"
+    }
+  },
+  
+  "botOptimizations": {
+    "batchRequests": "Combine multiple API calls",
+    "caching": "Cache static data for 5 minutes",
+    "compression": "Use gzip compression",
+    "keepAlive": "Reuse HTTP connections",
+    "pagination": "Use limit/offset for large datasets"
+  },
+  
+  "testnet": {
+    "available": true,
+    "baseUrl": "https://api-testnet.1800lottery.com/v1",
+    "faucet": "https://faucet.1800lottery.com",
+    "explorer": "https://mumbai.polygonscan.com"
+  }
+}

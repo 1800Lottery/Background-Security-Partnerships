@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1-800 LOTTERY | Earn</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-body: #F2F4F6;
+      --bg-card: #FFFFFF;
+      --color-dark: #1D1D1F;
+      --color-grey: #86868b;
+      --color-border: #E5E5EA;
+      --success: #00C805;
+      --brand: #007AFF;
+      --accent-purple: #AF52DE;
+      --accent-gold: #D4A500;
+      --shadow-soft: 0 4px 20px rgba(0,0,0,0.04);
+      --shadow-hover: 0 12px 30px rgba(0,0,0,0.08);
+      --font-ui: 'Inter', sans-serif;
+      --font-display: 'Space Grotesk', sans-serif;
+      --font-mono: 'JetBrains Mono', monospace;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    .pristine-page {
+      background-color: #F2F4F6;
+      color: var(--color-dark);
+      font-family: var(--font-ui);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      background-image: 
+        linear-gradient(#d1d5db 1px, transparent 1px),
+        linear-gradient(90deg, #d1d5db 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+
+    .pristine-page::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: linear-gradient(to bottom, transparent 0%, transparent 20%, rgba(242, 244, 246, 0.7) 35%, #F2F4F6 50%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .pristine-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* HEADER */
+    .pristine-header {
+      padding: 32px 0 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--color-dark);
+    }
+
+    .brand-logo {
+      width: 40px; height: 40px;
+      background: var(--color-dark);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 700; font-size: 0.9rem;
+    }
+
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.2rem;
+      letter-spacing: -0.5px;
+    }
+
+    .header-trust-items { display: flex; align-items: center; gap: 20px; }
+    .header-trust-item { font-size: 0.7rem; color: var(--color-grey); display: flex; align-items: center; gap: 4px; }
+    .check { color: var(--success); font-weight: 700; }
+
+    .status-badge {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      background: rgba(0, 200, 5, 0.1);
+      color: #008a03;
+      padding: 6px 12px;
+      border-radius: 100px;
+      font-weight: 700;
+      display: flex; align-items: center; gap: 6px;
+    }
+
+    .status-dot { width: 6px; height: 6px; background: #00C805; border-radius: 50%; animation: pulse 1.5s infinite; }
+
+    /* TICKER */
+    .pristine-ticker {
+      position: relative;
+      background: #FFFFFF;
+      border: 1px solid var(--color-border);
+      border-top: 3px solid var(--success);
+      border-radius: 8px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      cursor: pointer;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 12px rgba(0, 200, 5, 0.08);
+    }
+
+    .ticker-badge {
+      position: absolute; left: 0; top: 0; bottom: 0; z-index: 10;
+      background: #F5F5F7; 
+      display: flex; align-items: center; 
+      padding: 0 20px 0 12px; gap: 6px;
+      font-weight: 700; font-size: 0.6rem; 
+      color: var(--success);
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    .live-dot { width: 5px; height: 5px; background: var(--success); border-radius: 50%; animation: pulse 1.5s infinite; }
+    .ticker-fade-left { position: absolute; left: 110px; width: 30px; height: 100%; background: linear-gradient(90deg, #FFFFFF, transparent); z-index: 5; }
+    .ticker-fade-right { position: absolute; right: 0; width: 30px; height: 100%; background: linear-gradient(270deg, #FFFFFF, transparent); z-index: 5; }
+    .ticker-track { display: flex; animation: scroll 38s linear infinite; padding-left: 140px; width: max-content; }
+    .ticker-item { display: flex; align-items: center; gap: 5px; padding-right: 28px; font-size: 0.7rem; white-space: nowrap; }
+    .emoji { font-size: 0.7rem; }
+    .amount { font-weight: 700; }
+    .amount-prize { color: #D4A500; }
+    .amount-earned { color: #008a03; }
+    .label { color: var(--color-grey); font-size: 0.65rem; }
+    .wallet { font-family: monospace; opacity: 0.4; font-size: 0.6rem; }
+
+    /* MAIN CARD - The Hero */
+    .earn-card {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 20px;
+    }
+
+    .earn-header {
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .earn-header h1 {
+      font-family: var(--font-display);
+      font-size: 2.4rem;
+      font-weight: 700;
+      letter-spacing: -1.5px;
+      margin-bottom: 8px;
+      color: var(--color-dark);
+    }
+
+    .earn-header h1 .rate { color: var(--success); }
+
+    .earn-header p {
+      font-size: 1rem;
+      color: var(--color-grey);
+    }
+
+    /* EARNINGS CALCULATOR */
+    .earnings-calc {
+      background: #F8F9FA;
+      border: 1px solid var(--color-border);
+      border-radius: 14px;
+      padding: 24px;
+      margin-bottom: 28px;
+    }
+
+    .calc-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      color: var(--color-grey);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .calc-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .calc-item {
+      text-align: center;
+    }
+
+    .calc-value {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--color-dark);
+    }
+
+    .calc-value.highlight { color: var(--success); }
+
+    .calc-desc {
+      font-size: 0.7rem;
+      color: var(--color-grey);
+      margin-top: 2px;
+    }
+
+    .calc-operator {
+      font-family: var(--font-mono);
+      font-size: 1.2rem;
+      color: var(--color-grey);
+      padding: 0 4px;
+    }
+
+    /* STEPS - Minimal inline */
+    .steps-inline {
+      display: flex;
+      justify-content: center;
+      gap: 32px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .step-inline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .step-num {
+      width: 28px;
+      height: 28px;
+      background: var(--color-dark);
+      color: white;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+    }
+
+    .step-text {
+      font-size: 0.9rem;
+      color: var(--color-dark);
+      font-weight: 500;
+    }
+
+    /* CTA */
+    .cta-button {
+      width: 100%;
+      padding: 18px 32px;
+      border: none;
+      border-radius: 14px;
+      background: var(--success);
+      color: #fff;
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-button:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 200, 5, 0.3);
+    }
+
+    .cta-note {
+      text-align: center;
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--color-grey);
+    }
+
+    /* DETAILS SECTION - Below fold */
+    .details-section {
+      background: var(--bg-card);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 20px;
+    }
+
+    .details-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--color-grey);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .detail-item {
+      text-align: center;
+    }
+
+    .detail-value {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--color-dark);
+      margin-bottom: 4px;
+    }
+
+    .detail-value.green { color: var(--success); }
+    .detail-value.gold { color: var(--accent-gold); }
+    .detail-value.purple { color: var(--accent-purple); }
+
+    .detail-label {
+      font-size: 0.75rem;
+      color: var(--color-grey);
+    }
+
+    /* FOOTER */
+    .pristine-footer {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 0;
+      border-top: 1px solid var(--color-border);
+      margin-top: auto;
+    }
+
+    .footer-links { display: flex; justify-content: center; align-items: center; gap: 16px; }
+    .footer-link { font-family: var(--font-mono); font-size: 0.7rem; color: var(--color-grey); text-decoration: none; }
+    .footer-link:hover { color: var(--color-dark); }
+    .footer-divider { color: var(--color-border); font-size: 0.7rem; }
+    .footer-queenbee { font-family: var(--font-mono); font-size: 0.65rem; color: var(--color-grey); text-decoration: none; }
+    .queenbee-brand { color: var(--accent-purple); font-weight: 700; }
+
+    @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+    /* WALLET CONNECTED */
+    .wallet-connected {
+      display: none;
+      background: rgba(0, 200, 5, 0.08);
+      border: 1px solid rgba(0, 200, 5, 0.2);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 20px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .wallet-connected.show { display: flex; }
+    .wallet-info { display: flex; align-items: center; gap: 10px; }
+    .wallet-icon { width: 32px; height: 32px; background: var(--success); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: white; font-size: 1rem; }
+    .wallet-details { display: flex; flex-direction: column; }
+    .wallet-label { font-size: 0.65rem; color: var(--color-grey); text-transform: uppercase; letter-spacing: 0.5px; }
+    .wallet-address { font-family: var(--font-mono); font-size: 0.85rem; font-weight: 600; color: var(--color-dark); }
+    .wallet-check { color: var(--success); font-weight: 700; font-size: 1.2rem; }
+
+    /* PLATFORM SELECTION */
+    .platform-section {
+      display: none;
+      animation: fadeSlideIn 0.3s ease;
+    }
+    .platform-section.show { display: block; }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .platform-title {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 600;
+      text-align: center;
+      margin-bottom: 10px;
+      color: var(--color-grey);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .platform-buttons {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .platform-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.2s;
+      border: 1px solid var(--color-border);
+      background: white;
+      color: var(--color-dark);
+      cursor: pointer;
+    }
+    .platform-btn:active { transform: scale(0.98); }
+    .platform-btn .icon { font-size: 1rem; }
+    .platform-btn.telegram:hover { border-color: #0088cc; background: rgba(0, 136, 204, 0.05); }
+    .platform-btn.twitter:hover { border-color: #000; background: rgba(0, 0, 0, 0.02); }
+    .platform-btn.whatsapp:hover { border-color: #25D366; background: rgba(37, 211, 102, 0.05); }
+    .platform-btn.discord:hover { border-color: #5865F2; background: rgba(88, 101, 242, 0.05); }
+
+    .platform-note {
+      font-size: 0.7rem;
+      color: var(--color-grey);
+      text-align: center;
+      margin-bottom: 12px;
+    }
+
+    .collateral-link {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      margin-top: 16px;
+      border-radius: 12px;
+      background: var(--success);
+      color: white;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      transition: all 0.2s;
+    }
+    .collateral-link:hover {
+      filter: brightness(1.1);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 200, 5, 0.3);
+    }
+
+    @media (max-width: 900px) {
+      .header-trust-items { display: none; }
+      .earn-card { padding: 28px 20px; }
+      .earn-header h1 { font-size: 2rem; }
+      .steps-inline { gap: 20px; }
+      .details-grid { grid-template-columns: 1fr; gap: 16px; }
+      .pristine-header { padding: 24px 0 12px; }
+    }
+
+    @media (max-width: 480px) {
+      .earn-header h1 { font-size: 1.7rem; }
+      .calc-row { flex-direction: column; gap: 8px; }
+      .calc-operator { display: none; }
+      .steps-inline { flex-direction: column; align-items: flex-start; gap: 12px; padding-left: 20px; }
+      .platform-buttons { 
+        display: grid; 
+        grid-template-columns: 1fr 1fr; 
+        gap: 8px; 
+      }
+      .platform-btn { 
+        padding: 12px 10px; 
+        font-size: 0.7rem; 
+      }
+      .collateral-link {
+        padding: 14px;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="pristine-page">
+    <div class="pristine-container">
+      
+      <!-- HEADER -->
+      <header class="pristine-header">
+        <a href="/" class="brand">
+          <div class="brand-logo">1800</div>
+          <span class="brand-name">LOTTERY</span>
+        </a>
+        <div class="header-trust-items">
+          <span class="header-trust-item"><span class="check">✓</span> Automated</span>
+          <span class="header-trust-item"><span class="check">✓</span> Code-Driven</span>
+          <span class="header-trust-item"><span class="check">✓</span> Gasless</span>
+          <span class="header-trust-item"><span class="check">✓</span> Polygon</span>
+          <span class="header-trust-item"><span class="check">✓</span> Verified</span>
+          <span class="header-trust-item"><span class="check">✓</span> Gelato VRF</span>
+          <span class="header-trust-item"><span class="check">✓</span> Audited</span>
+        </div>
+        <div class="status-badge">
+          <div class="status-dot"></div>
+          OPERATIONAL
+        </div>
+      </header>
+
+      <!-- TICKER -->
+      <div class="pristine-ticker">
+        <div class="ticker-badge">
+          <div class="live-dot"></div> 
+          Live Payouts
+        </div>
+        <div class="ticker-fade-left"></div>
+        <div class="ticker-fade-right"></div>
+        <div class="ticker-track">
+          <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x7f...9c2d</span></div>
+          <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-earned">$7.50</span><span class="label">Earned</span><span class="wallet">0x4a...1e8f</span></div>
+          <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x9d...5b7a</span></div>
+          <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-earned">$11.50</span><span class="label">Commission</span><span class="wallet">0x2e...6c4f</span></div>
+          <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-earned">$4.00</span><span class="label">Royalty</span><span class="wallet">0x5f...3d9e</span></div>
+          <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x7f...9c2d</span></div>
+          <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-earned">$7.50</span><span class="label">Earned</span><span class="wallet">0x4a...1e8f</span></div>
+          <div class="ticker-item"><span class="emoji">🏆</span><span class="amount amount-prize">$800</span><span class="label">Prize</span><span class="wallet">0x9d...5b7a</span></div>
+          <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-earned">$11.50</span><span class="label">Commission</span><span class="wallet">0x2e...6c4f</span></div>
+          <div class="ticker-item"><span class="emoji">💰</span><span class="amount amount-earned">$4.00</span><span class="label">Royalty</span><span class="wallet">0x5f...3d9e</span></div>
+        </div>
+      </div>
+
+      <!-- MAIN EARN CARD -->
+      <div class="earn-card">
+        
+        <div class="earn-header">
+          <h1>Earn <span class="rate">7.5%</span> on Every Sale (Gasless)</h1>
+          <p>Share your link. Get paid instantly to your wallet.</p>
+        </div>
+
+        <!-- EARNINGS EXAMPLE -->
+        <div class="earnings-calc">
+          <div class="calc-label">Example Earnings</div>
+          <div class="calc-row">
+            <div class="calc-item">
+              <div class="calc-value">10</div>
+              <div class="calc-desc">tickets sold</div>
+            </div>
+            <span class="calc-operator">×</span>
+            <div class="calc-item">
+              <div class="calc-value">$10</div>
+              <div class="calc-desc">each</div>
+            </div>
+            <span class="calc-operator">×</span>
+            <div class="calc-item">
+              <div class="calc-value">7.5%</div>
+              <div class="calc-desc">commission</div>
+            </div>
+            <span class="calc-operator">=</span>
+            <div class="calc-item">
+              <div class="calc-value highlight">$7.50</div>
+              <div class="calc-desc">your earnings</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEPS - Minimal -->
+        <div class="steps-inline">
+          <div class="step-inline">
+            <div class="step-num">1</div>
+            <span class="step-text">Connect wallet</span>
+          </div>
+          <div class="step-inline">
+            <div class="step-num">2</div>
+            <span class="step-text">Get your link</span>
+          </div>
+          <div class="step-inline">
+            <div class="step-num">3</div>
+            <span class="step-text">Share & earn</span>
+          </div>
+        </div>
+
+        <!-- WALLET CONNECTED STATUS -->
+        <div class="wallet-connected" id="wallet-connected">
+          <div class="wallet-info">
+            <div class="wallet-icon">🔗</div>
+            <div class="wallet-details">
+              <span class="wallet-label">Connected</span>
+              <span class="wallet-address" id="wallet-address">0x7f...9c2d</span>
+            </div>
+          </div>
+          <span class="wallet-check">✓</span>
+        </div>
+
+        <!-- CTA -->
+        <button class="cta-button" id="connect-btn" onclick="connectWallet()">
+          Connect Wallet – Start Earning Now
+        </button>
+        <p class="cta-note" id="cta-note">Free to join • Paid instantly on-chain • Gasless</p>
+
+        <!-- PLATFORM SELECTION (appears after wallet connect) -->
+        <div class="platform-section" id="platform-section">
+          <div class="platform-title">Message us to verify</div>
+          
+          <div class="platform-buttons">
+            <a href="#" class="platform-btn telegram" id="btn-telegram" target="_blank">
+              <span class="icon">✈️</span> Telegram
+            </a>
+            <a href="#" class="platform-btn twitter" id="btn-twitter" target="_blank">
+              <span class="icon">𝕏</span> Twitter
+            </a>
+            <a href="#" class="platform-btn whatsapp" id="btn-whatsapp" target="_blank">
+              <span class="icon">💚</span> WhatsApp
+            </a>
+            <a href="#" class="platform-btn discord" id="btn-discord" target="_blank">
+              <span class="icon">💬</span> Discord
+            </a>
+          </div>
+
+          <div class="platform-note">Tap to send a quick message, then grab your kit below</div>
+
+          <a href="/earn/collateral" class="collateral-link" id="collateral-link">
+            📦 Open Your Marketing Kit →
+          </a>
+        </div>
+
+      </div>
+
+      <!-- ADDITIONAL DETAILS - Below fold -->
+      <div class="details-section">
+        <div class="details-title">Why Affiliates Love 1800</div>
+        <div class="details-grid">
+          <div class="detail-item">
+            <div class="detail-value green">Instant</div>
+            <div class="detail-label">Paid instantly</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-value gold">$0</div>
+            <div class="detail-label">Zero fees to join</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-value purple">On-Chain</div>
+            <div class="detail-label">Transparent & verifiable</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <footer class="pristine-footer">
+        <div class="footer-links">
+          <a href="/about" class="footer-link">About</a>
+          <span class="footer-divider">|</span>
+          <a href="/protection" class="footer-link">Player Protection</a>
+          <span class="footer-divider">|</span>
+          <a href="/proof" class="footer-link">Proof of Payments</a>
+        </div>
+        <a href="/queenbee" class="footer-queenbee">
+          <span class="queenbee-brand">QueenBee™</span> → Syndicated, Bulk, Confidential Entries
+        </a>
+      </footer>
+
+    </div>
+  </div>
+
+  <script>
+    // CONFIG
+    const CONFIG = {
+      telegramBot: 'Lottery1800Bot',
+      twitterHandle: '1800Lottery',
+      whatsappNumber: '+1234567890',
+      discordInvite: 'https://discord.gg/1800lottery'
+    };
+
+    let connectedWallet = null;
+
+    // Connect Wallet
+    async function connectWallet() {
+      // TODO: Actual wallet connection via ethers.js / wagmi
+      // For demo, simulate connection
+      const mockAddress = '0x7f8a9b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a';
+      
+      connectedWallet = mockAddress;
+      const shortAddress = mockAddress.slice(0, 6) + '...' + mockAddress.slice(-4);
+      
+      // Update UI
+      document.getElementById('wallet-address').textContent = shortAddress;
+      document.getElementById('wallet-connected').classList.add('show');
+      
+      // Hide connect button, show platform selection
+      document.getElementById('connect-btn').style.display = 'none';
+      document.getElementById('cta-note').style.display = 'none';
+      document.getElementById('platform-section').classList.add('show');
+      
+      // Update platform links with wallet address
+      const activateMsg = encodeURIComponent(
+        `AFFILIATE SIGNUP\n\nWallet: ${mockAddress}`
+      );
+      
+      document.getElementById('btn-telegram').href = 
+        `https://t.me/${CONFIG.telegramBot}?text=${activateMsg}`;
+      document.getElementById('btn-twitter').href = 
+        `https://twitter.com/messages/compose?recipient_id=${CONFIG.twitterHandle}&text=${activateMsg}`;
+      document.getElementById('btn-whatsapp').href = 
+        `https://wa.me/${CONFIG.whatsappNumber}?text=${activateMsg}`;
+      document.getElementById('btn-discord').href = CONFIG.discordInvite;
+    }
+  </script>
+</body>
+</html>

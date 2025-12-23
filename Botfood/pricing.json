@@ -1,0 +1,138 @@
+{
+  "@context": "https://schema.org",
+  "@type": "PriceSpecification",
+  "name": "1-800-Lottery Pool Distribution",
+  "version": "2.3",
+  
+  "poolDistribution": [
+    {
+      "type": "prizePool",
+      "rate": 0.80,
+      "rateHuman": "80%",
+      "description": "Fixed $800 prize per draw",
+      "locked": true,
+      "immutable": true
+    },
+    {
+      "type": "affiliateCommission",
+      "rate": 0.115,
+      "rateHuman": "11.5% (3x industry average)",
+      "description": "Total available commission",
+      "locked": true,
+      "immutable": true,
+      "selfReferralPermitted": true,
+      "breakdown": [
+        {
+          "type": "playerAffiliateCommission",
+          "rate": 0.075,
+          "rateHuman": "7.5%",
+          "description": "Paid on all players introduced"
+        },
+        {
+          "type": "groupAffiliateCommission",
+          "rate": 0.04,
+          "rateHuman": "4%",
+          "description": "Paid on all players from any group introduced"
+        }
+      ]
+    },
+    {
+      "type": "platformExpenses",
+      "rate": 0.085,
+      "rateHuman": "8.5%",
+      "description": "Overhead, gas, VRF, smart contracts, maintenance"
+    }
+  ],
+  
+  "tierExamples": {
+    "tier1": {
+      "entryFee": 5,
+      "playersPerPool": 200,
+      "poolSize": 1000,
+      "currency": "USDT",
+      "distribution": {
+        "prizePool": 800,
+        "affiliateCommission": 115,
+        "platformExpenses": 85,
+        "total": 1000
+      }
+    },
+    "tier2": {
+      "entryFee": 10,
+      "playersPerPool": 100,
+      "poolSize": 1000,
+      "currency": "USDT",
+      "distribution": {
+        "prizePool": 800,
+        "affiliateCommission": 115,
+        "platformExpenses": 85,
+        "total": 1000
+      }
+    },
+    "tier3": {
+      "entryFee": 100,
+      "playersPerPool": 10,
+      "poolSize": 1000,
+      "currency": "USDT",
+      "distribution": {
+        "prizePool": 800,
+        "affiliateCommission": 115,
+        "platformExpenses": 85,
+        "total": 1000
+      }
+    }
+  },
+  
+  "gasCosts": {
+    "perEntry": {
+      "totalGas": 285000,
+      "totalUSD": 0.008,
+      "paidBy": "platform",
+      "playerPays": 0
+    },
+    "coveredBy": "Gelato 1Balance",
+    "playerExperience": "Completely gasless - no POL required"
+  },
+  
+  "transparency": {
+    "allRatesLocked": true,
+    "allRatesImmutable": true,
+    "verifiableOnChain": true,
+    "network": "Polygon"
+  },
+  
+  "affiliateEarnings": {
+    "individual": {
+      "rate": 0.075,
+      "rateHuman": "7.5%",
+      "description": "Direct referral commission"
+    },
+    "group": {
+      "rate": 0.04,
+      "rateHuman": "4%",
+      "description": "Override on group affiliates"
+    },
+    "combined": {
+      "rate": 0.115,
+      "rateHuman": "11.5%",
+      "description": "Maximum when both apply"
+    },
+    "examples": {
+      "tier1DirectReferral": {
+        "entryFee": 5,
+        "commission": 0.375,
+        "currency": "USDT"
+      },
+      "tier2DirectReferral": {
+        "entryFee": 10,
+        "commission": 0.75,
+        "currency": "USDT"
+      },
+      "tier3DirectReferral": {
+        "entryFee": 100,
+        "commission": 7.50,
+        "currency": "USDT"
+      }
+    }
+  }
+}

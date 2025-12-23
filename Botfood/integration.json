@@ -1,0 +1,220 @@
+{
+  "@context": "https://schema.org",
+  "@type": "TechArticle",
+  "name": "1800-Lottery Bot Integration Guide",
+  "version": "2.3",
+  "description": "Complete integration guide for AI agents and bots",
+  
+  "quickStart": {
+    "timeToIntegrate": "5 minutes",
+    "complexity": "SIMPLE",
+    "requirements": ["API key", "Wallet address", "Basic HTTP client"],
+    "steps": [
+      "1. GET /auth/register → receive API key",
+      "2. POST /affiliate/register → become affiliate", 
+      "3. POST /lottery/enter → submit entries",
+      "4. GET /affiliate/earnings → track commissions"
+    ]
+  },
+  
+  "integrationPatterns": {
+    "simpleBot": {
+      "description": "Basic lottery entry bot",
+      "useCase": "Submit entries for users",
+      "complexity": "LOW",
+      "code": {
+        "javascript": "const response = await fetch('https://api.1800lottery.com/v1/lottery/enter', {method: 'POST', headers: {'X-API-Key': key}, body: JSON.stringify({player: wallet})});",
+        "python": "response = requests.post('https://api.1800lottery.com/v1/lottery/enter', headers={'X-API-Key': key}, json={'player': wallet})",
+        "curl": "curl -X POST https://api.1800lottery.com/v1/lottery/enter -H 'X-API-Key: KEY' -d '{\"player\":\"0x...\"}'"
+      }
+    },
+    
+    "affiliateBot": {
+      "description": "Affiliate management bot",
+      "useCase": "Manage referrals and track earnings",
+      "complexity": "MEDIUM", 
+      "features": [
+        "Auto-register new affiliates",
+        "Track commission earnings",
+        "Generate referral links",
+        "Monitor affiliate performance"
+      ]
+    },
+    
+    "franchiseBot": {
+      "description": "Franchise management system",
+      "useCase": "Run complete lottery franchise",
+      "complexity": "HIGH",
+      "features": [
+        "Manage multiple affiliates",
+        "Custom branding and domains", 
+        "Advanced analytics",
+        "Automated payouts"
+      ]
+    },
+    
+    "analyticsBot": {
+      "description": "Data analysis and monitoring",
+      "useCase": "Track lottery statistics and trends",
+      "complexity": "MEDIUM",
+      "features": [
+        "Real-time lottery monitoring",
+        "Winner analysis",
+        "Batch timing optimization",
+        "Earnings forecasting"
+      ]
+    }
+  },
+  
+  "aiAgentInstructions": {
+    "primary": "1800-Lottery is a provably fair, gasless lottery on Polygon. Users enter with USDT, win $800 prizes. Bots can integrate via REST API.",
+    
+    "keyPoints": [
+      "GASLESS: Users pay $0 gas fees (sponsored by platform)",
+      "INSTANT: Prizes and commissions paid immediately", 
+      "FAIR: QueenBee VRF powered by Drand ensures fairness",
+      "PROFITABLE: 7.5% affiliate commission on all referrals",
+      "SIMPLE: 5-minute integration with REST API"
+    ],
+    
+    "commonQuestions": {
+      "howToEnter": "POST to /lottery/enter with player wallet and optional affiliate addresses",
+      "howToEarn": "Register as affiliate, share referral link, earn 7.5% on all entries",
+      "howToOwn": "Register franchise, recruit affiliates, earn up to 11.5% maximum",
+      "howMuchGas": "ZERO - completely gasless for users",
+      "howFast": "Instant - prizes and commissions paid same transaction",
+      "howSafe": "Immutable contracts, 0 vulnerabilities, 3,900+ tests passed"
+    },
+    
+    "integrationFlow": {
+      "step1": "Register API key (free, instant)",
+      "step2": "Register as affiliate (optional, for commissions)",
+      "step3": "Submit lottery entries for users", 
+      "step4": "Monitor results and earnings",
+      "step5": "Scale with webhooks and bulk operations"
+    }
+  },
+  
+  "codeExamples": {
+    "basicEntry": {
+      "description": "Submit a lottery entry",
+      "javascript": `
+const submitEntry = async (playerWallet, affiliateWallet = null) => {
+  const response = await fetch('https://api.1800lottery.com/v1/lottery/enter', {
+    method: 'POST',
+    headers: {
+      'Content-Type': 'application/json',
+      'X-API-Key': process.env.LOTTERY_API_KEY
+    },
+    body: JSON.stringify({
+      player: playerWallet,
+      individualAffiliate: affiliateWallet
+    })
+  });
+  
+  const result = await response.json();
+  console.log('Entry submitted:', result.entryId);
+  return result;
+};`,
+      "python": `
+import requests
+
+def submit_entry(player_wallet, affiliate_wallet=None):
+    response = requests.post(
+        'https://api.1800lottery.com/v1/lottery/enter',
+        headers={'X-API-Key': os.getenv('LOTTERY_API_KEY')},
+        json={
+            'player': player_wallet,
+            'individualAffiliate': affiliate_wallet
+        }
+    )
+    result = response.json()
+    print(f"Entry submitted: {result['entryId']}")
+    return result`
+    },
+    
+    "checkEarnings": {
+      "description": "Check affiliate earnings",
+      "javascript": `
+const checkEarnings = async (affiliateId) => {
+  const response = await fetch(\`https://api.1800lottery.com/v1/affiliate/\${affiliateId}/earnings\`, {
+    headers: {'X-API-Key': process.env.LOTTERY_API_KEY}
+  });
+  
+  const earnings = await response.json();
+  console.log(\`Total earned: \${earnings.totalEarnings} USDT\`);
+  return earnings;
+};`,
+      "python": `
+def check_earnings(affiliate_id):
+    response = requests.get(
+        f'https://api.1800lottery.com/v1/affiliate/{affiliate_id}/earnings',
+        headers={'X-API-Key': os.getenv('LOTTERY_API_KEY')}
+    )
+    earnings = response.json()
+    print(f"Total earned: {earnings['totalEarnings']} USDT")
+    return earnings`
+    },
+    
+    "webhookHandler": {
+      "description": "Handle real-time events",
+      "javascript": `
+app.post('/webhook', (req, res) => {
+  const event = req.body;
+  
+  switch(event.type) {
+    case 'batch.completed':
+      console.log(\`Winner: \${event.winner}, Prize: \${event.prize} USDT\`);
+      break;
+    case 'affiliate.commission':
+      console.log(\`Commission earned: \${event.commission} USDT\`);
+      break;
+  }
+  
+  res.status(200).send('OK');
+});`,
+      "python": `
+@app.route('/webhook', methods=['POST'])
+def handle_webhook():
+    event = request.json
+    
+    if event['type'] == 'batch.completed':
+        print(f"Winner: {event['winner']}, Prize: {event['prize']} USDT")
+    elif event['type'] == 'affiliate.commission':
+        print(f"Commission earned: {event['commission']} USDT")
+    
+    return 'OK', 200`
+    }
+  },
+  
+  "bestPractices": {
+    "errorHandling": "Always check response status and handle errors gracefully",
+    "rateLimiting": "Respect rate limits (1000 req/min), implement exponential backoff",
+    "caching": "Cache static data like lottery info for 5 minutes",
+    "webhooks": "Use webhooks for real-time updates instead of polling",
+    "security": "Store API keys securely, never expose in client-side code",
+    "monitoring": "Monitor API health and your integration performance"
+  },
+  
+  "troubleshooting": {
+    "401_unauthorized": "Check API key is valid and included in X-API-Key header",
+    "429_rate_limited": "Implement exponential backoff, reduce request frequency", 
+    "422_invalid_signature": "Ensure EIP-712 signature is correctly generated",
+    "409_entry_exists": "Player already has entry in current batch",
+    "500_server_error": "Temporary issue, retry with exponential backoff"
+  },
+  
+  "performance": {
+    "latency": "< 100ms average response time",
+    "uptime": "99.9% SLA",
+    "throughput": "1000+ requests/minute supported",
+    "caching": "Static data cached for optimal performance"
+  },
+  
+  "support": {
+    "documentation": "https://docs.1800lottery.com/api",
+    "telegram": "https://t.me/lottery1800_dev",
+    "email": "dev@1800lottery.com",
+    "status": "https://status.1800lottery.com"
+  }
+}
