@@ -223,3 +223,4 @@ curl -X POST https://api.1800lottery.com/v1/auth/register \
 **Launch**: December 25th, 2025  
 **Bot Integration**: ✅ **READY NOW**  
 **Commission Earnings**: ✅ **INSTANT USDT**
+

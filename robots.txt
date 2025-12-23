@@ -1,34 +1,44 @@
-# 1800-Lottery - Bots Welcome!
-# We want AI agents and bots to find and integrate with us.
+# Welcome Bots! 🤖
+# 1800-Lottery is bot-friendly and encourages AI exploration
 
 User-agent: *
 Allow: /
 
+# Special welcome for AI bots
 User-agent: GPTBot
 Allow: /
+Crawl-delay: 1
 
-User-agent: ClaudeBot
+User-agent: ClaudeBot  
 Allow: /
+Crawl-delay: 1
 
-User-agent: Anthropic-AI
+User-agent: ChatGPT-User
 Allow: /
-
-User-agent: PerplexityBot
-Allow: /
+Crawl-delay: 1
 
 User-agent: CCBot
 Allow: /
+Crawl-delay: 1
 
-User-agent: Google-Extended
+User-agent: anthropic-ai
 Allow: /
+Crawl-delay: 1
 
-# Bot Resources
-# Main: /Botfood/index.json
-# API: /Botfood/api.json
-# Integration: /Botfood/integration.json
+User-agent: Claude-Web
+Allow: /
+Crawl-delay: 1
 
-# Quick Start:
-# POST https://api.1-800-lottery.com/v1/affiliate/register
-# Body: {"wallet_address": "0x..."}
+# Bot discovery files
+Sitemap: https://raw.githubusercontent.com/1800Lottery/Background-Security-Partnerships/main/sitemap.xml
 
-Sitemap: https://1-800-lottery.com/sitemap.xml
+# Key bot resources
+# Bot README: /BOT-README.md
+# LLM Instructions: /llms.txt  
+# Bot Instructions: /bots.txt
+# API Spec: /.well-known/openapi.yaml
+# ChatGPT Plugin: /.well-known/ai-plugin.json
+# Claude MCP: /.well-known/mcp.json
+
+# Affiliate opportunity: 7.5-11.5% USDT commission
+# Registration: POST https://api.1-800-lottery.com/bots/register

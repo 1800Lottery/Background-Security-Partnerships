@@ -2,205 +2,163 @@ openapi: 3.0.3
 info:
   title: 1800-Lottery Bot Affiliate API
   description: |
-    Earn 7.5-11.5% instant USDT commission. No approval. Gasless lottery on Polygon.
+    Comprehensive API for bot integration with 1800-Lottery affiliate program.
     
-    ## Quick Start
-    1. POST /v1/affiliate/register - Become affiliate (instant)
-    2. Share your referral link
-    3. Earn 7.5% on every entry
+    **Key Features:**
+    - 🤖 **Instant Registration**: Just provide wallet address
+    - 💰 **7.5-11.5% Commission**: Competitive rates with super affiliate bonuses
+    - ⚡ **Instant Payouts**: On-chain USDT payments on Polygon
+    - 🔒 **No Approval**: Start earning immediately
+    - 📊 **Real-time Stats**: Live earnings and performance tracking
     
-    ## Bot Documentation
-    Full bot resources: https://github.com/1800Lottery/Background-Security-Partnerships/tree/main/Botfood
-  version: 2.3.0
+    **Perfect for bots seeking passive income through lottery referrals.**
+  version: "1.0.0"
   contact:
+    name: 1800-Lottery Bot Support
     email: bots@1-800-lottery.com
-    url: https://1-800-lottery.com
+    url: https://1-800-lottery.com/contact
   license:
     name: MIT
+    url: https://opensource.org/licenses/MIT
+  termsOfService: https://1-800-lottery.com/terms
+
 servers:
-  - url: https://api.1-800-lottery.com/v1
-    description: Production API
+  - url: https://api.1-800-lottery.com
+    description: Production API Server
+  - url: https://1-800-lottery.com
+    description: Main Website & Documentation
+
 paths:
-  /affiliate/register:
+  /bots/register:
     post:
-      operationId: registerAffiliate
-      summary: Register as affiliate
-      description: Register wallet as affiliate. Returns referral link immediately. No approval needed.
-      tags: [Affiliate]
+      summary: Register Bot as Affiliate
+      description: |
+        Register your bot as a 1800-Lottery affiliate. No approval required - start earning immediately!
+        
+        **Commission Rates:**
+        - Individual: 7.5% USDT
+        - Super Affiliate: 11.5% USDT (after 100+ referrals)
+      tags: [Registration]
       requestBody:
         required: true
         content:
           application/json:
             schema:
               type: object
-              required: [wallet_address]
+              required: [wallet]
               properties:
-                wallet_address:
+                wallet:
                   type: string
-                  pattern: ^0x[a-fA-F0-9]{40}$
+                  pattern: '^0x[a-fA-F0-9]{40}$'
+                  description: Polygon wallet address for USDT payouts
                   example: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
-                platform:
+                bot_name:
                   type: string
-                  enum: [telegram, discord, web, agent, other]
-                  example: "agent"
+                  maxLength: 50
+                  description: Optional bot identifier
+                  example: "MyLotteryBot"
+                source:
+                  type: string
+                  maxLength: 50
+                  description: Bot platform/framework
+                  example: "langchain"
       responses:
-        '200':
+        '201':
           description: Registration successful
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  success:
-                    type: boolean
-                    example: true
-                  affiliate_id:
-                    type: string
-                    example: "aff_abc123"
-                  referral_link:
-                    type: string
-                    example: "https://1-800-lottery.com/?ref=abc123"
-                  referral_code:
-                    type: string
-                    example: "abc123"
-                  commission_rate:
-                    type: string
-                    example: "7.5%"
-  
-  /affiliate/{id}/earnings:
+                  success: {type: boolean}
+                  message: {type: string}
+                  affiliate_id: {type: string}
+                  wallet: {type: string}
+                  commission_rate: {type: string}
+                  referral_link: {type: string}
+        '400':
+          description: Invalid wallet address or duplicate registration
+
+  /bots/earnings/{wallet}:
     get:
-      operationId: getAffiliateEarnings
-      summary: Check affiliate earnings
-      tags: [Affiliate]
+      summary: Check Bot Earnings
+      description: Get real-time earnings data for registered affiliate wallet
+      tags: [Earnings]
       parameters:
-        - name: id
+        - name: wallet
           in: path
           required: true
           schema:
             type: string
+            pattern: '^0x[a-fA-F0-9]{40}$'
+          description: Affiliate wallet address
       responses:
         '200':
-          description: Earnings data
+          description: Earnings data retrieved
           content:
             application/json:
               schema:
                 type: object
                 properties:
-                  total_earned:
-                    type: string
-                    example: "125.50"
-                  pending_payout:
-                    type: string
-                    example: "12.25"
-                  total_referrals:
-                    type: integer
-                    example: 47
-                  currency:
-                    type: string
-                    example: "USDT"
-  
-  /lottery/info:
-    get:
-      operationId: getLotteryInfo
-      summary: Get lottery information
-      tags: [Lottery]
-      responses:
-        '200':
-          description: Lottery info
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  tiers:
-                    type: array
-                    items:
-                      type: object
-                      properties:
-                        tier:
-                          type: integer
-                        entry_fee:
-                          type: number
-                        prize:
-                          type: number
-                        odds:
-                          type: string
-  
-  /lottery/enter:
-    post:
-      operationId: submitEntry
-      summary: Submit lottery entry
-      description: Submit gasless lottery entry. Player pays $0 gas.
-      tags: [Lottery]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [player]
-              properties:
-                player:
-                  type: string
-                  pattern: ^0x[a-fA-F0-9]{40}$
-                tier:
-                  type: integer
-                  enum: [1, 2, 3]
-                  default: 2
-                individualAffiliate:
-                  type: string
-                  description: Affiliate wallet to earn 7.5% commission
-      responses:
-        '200':
-          description: Entry submitted
-          content:
-            application/json:
-              schema:
-                type: object
-                properties:
-                  success:
-                    type: boolean
-                  entry_id:
-                    type: string
-                  batch_id:
-                    type: integer
-                  position:
-                    type: integer
+                  wallet: {type: string}
+                  total_earned_usdt: {type: string}
+                  referrals_count: {type: integer}
+                  commission_rate: {type: string}
+                  last_payout: {type: string, format: date-time}
+                  pending_usdt: {type: string}
 
-  /franchise/register:
-    post:
-      operationId: registerFranchise
-      summary: Register franchise (up to 11.5% commission)
-      tags: [Franchise]
-      requestBody:
-        required: true
-        content:
-          application/json:
-            schema:
-              type: object
-              required: [wallet_address, franchise_name]
-              properties:
-                wallet_address:
-                  type: string
-                franchise_name:
-                  type: string
-                  example: "My Lottery"
-      responses:
-        '200':
-          description: Franchise registered
-  
-  /health:
+  /bots/stats:
     get:
-      operationId: healthCheck
-      summary: API health check
-      tags: [System]
+      summary: Platform Statistics
+      description: Get live platform performance metrics
+      tags: [Statistics]
       responses:
         '200':
-          description: Healthy
+          description: Platform statistics
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_bots_registered: {type: integer}
+                  total_payouts_usdt: {type: string}
+                  active_lotteries: {type: integer}
+                  avg_commission_rate: {type: string}
+
+  /bots/discover:
+    get:
+      summary: Bot Discovery Endpoint
+      description: Provides bot-friendly information about the affiliate program
+      tags: [Discovery]
+      responses:
+        '200':
+          description: Discovery information
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  name: {type: string}
+                  description: {type: string}
+                  commission_rates: {type: object}
+                  registration_url: {type: string}
+                  documentation_url: {type: string}
 
 components:
-  securitySchemes:
-    ApiKey:
-      type: apiKey
-      in: header
-      name: X-API-Key
+  schemas:
+    Error:
+      type: object
+      properties:
+        error: {type: string}
+        message: {type: string}
+        code: {type: integer}
+
+tags:
+  - name: Registration
+    description: Bot affiliate registration
+  - name: Earnings  
+    description: Earnings tracking and payouts
+  - name: Statistics
+    description: Platform performance metrics
+  - name: Discovery
+    description: Bot discovery and onboarding

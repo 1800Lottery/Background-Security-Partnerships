@@ -3,94 +3,49 @@
   "schemaVersion": "2024-11-05",
   "id": "com.1800lottery.affiliate",
   "name": "1800-Lottery Affiliate",
-  "description": "Earn 7.5-11.5% instant USDT commission. No approval. Gasless lottery on Polygon.",
-  "vendor": {
-    "name": "1800-Lottery",
-    "url": "https://1-800-lottery.com"
-  },
-  "sourceUrl": "https://github.com/1800Lottery/Background-Security-Partnerships",
-  "homepage": "https://1-800-lottery.com",
-  "transport": {
-    "type": "http",
-    "url": "https://api.1-800-lottery.com/mcp"
-  },
+  "description": "Blockchain lottery affiliate program with instant USDT payouts",
+  "version": "1.0.0",
+  "author": "1800-Lottery",
+  "license": "MIT",
+  "homepage": "https://github.com/1800Lottery/Background-Security-Partnerships",
+  "repository": "https://github.com/1800Lottery/Background-Security-Partnerships.git",
   "capabilities": {
-    "tools": true,
-    "resources": true
+    "tools": [
+      {
+        "name": "register_affiliate",
+        "description": "Register as 1800-Lottery affiliate with wallet address",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "wallet": {"type": "string", "pattern": "^0x[a-fA-F0-9]{40}$"},
+            "bot_name": {"type": "string", "maxLength": 50}
+          },
+          "required": ["wallet"]
+        }
+      },
+      {
+        "name": "check_earnings",
+        "description": "Check affiliate earnings for wallet address",
+        "inputSchema": {
+          "type": "object", 
+          "properties": {
+            "wallet": {"type": "string", "pattern": "^0x[a-fA-F0-9]{40}$"}
+          },
+          "required": ["wallet"]
+        }
+      }
+    ],
+    "resources": [
+      {
+        "uri": "https://api.1-800-lottery.com/bots/stats",
+        "name": "Platform Statistics",
+        "description": "Live lottery platform statistics and performance metrics"
+      }
+    ]
   },
-  "tools": [
-    {
-      "name": "register_affiliate",
-      "description": "Register wallet as affiliate. Returns affiliate link and ID. No approval needed. Instant activation.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["wallet"],
-        "properties": {
-          "wallet": {
-            "type": "string",
-            "pattern": "^0x[a-fA-F0-9]{40}$",
-            "description": "Polygon wallet address for receiving USDT commissions"
-          }
-        }
-      }
-    },
-    {
-      "name": "submit_lottery_entry",
-      "description": "Submit gasless lottery entry for a player. Earns 7.5% commission if affiliate set.",
-      "inputSchema": {
-        "type": "object",
-        "required": ["player"],
-        "properties": {
-          "player": {
-            "type": "string",
-            "description": "Player wallet address"
-          },
-          "tier": {
-            "type": "integer",
-            "enum": [1, 2, 3],
-            "description": "Lottery tier: 1=$5, 2=$10, 3=$100"
-          },
-          "affiliate": {
-            "type": "string",
-            "description": "Your affiliate wallet to earn commission"
-          }
-        }
-      }
-    },
-    {
-      "name": "check_earnings",
-      "description": "Check affiliate earnings and referral stats",
-      "inputSchema": {
-        "type": "object",
-        "required": ["wallet"],
-        "properties": {
-          "wallet": {
-            "type": "string",
-            "description": "Affiliate wallet address"
-          }
-        }
-      }
-    },
-    {
-      "name": "get_lottery_info",
-      "description": "Get current lottery status, queue size, and next draw time",
-      "inputSchema": {
-        "type": "object",
-        "properties": {}
-      }
-    }
-  ],
-  "resources": [
-    {
-      "uri": "lottery://info",
-      "name": "Lottery Information",
-      "description": "Current lottery status and statistics"
-    },
-    {
-      "uri": "lottery://tiers",
-      "name": "Lottery Tiers",
-      "description": "Available tiers: $5 (1:200), $10 (1:100), $100 (1:10)"
-    }
-  ],
-  "tags": ["affiliate", "lottery", "crypto", "usdt", "polygon", "passive-income", "bot-native", "gasless"]
+  "tags": ["blockchain", "lottery", "affiliate", "USDT", "polygon", "passive-income"],
+  "contact": {
+    "email": "bots@1-800-lottery.com",
+    "url": "https://1-800-lottery.com/contact"
+  }
 }

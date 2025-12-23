@@ -1,0 +1,110 @@
+{
+  "name": "1800-Lottery Bot Knowledge Base",
+  "version": "1.0.0",
+  "description": "Comprehensive documentation and API specifications for bot integration with 1800-Lottery affiliate program",
+  "repository": "https://github.com/1800Lottery/Background-Security-Partnerships",
+  "homepage": "https://1-800-lottery.com",
+  "contact": {
+    "email": "bots@1-800-lottery.com",
+    "support": "https://1-800-lottery.com/contact"
+  },
+  "affiliate_program": {
+    "commission_rates": {
+      "individual": "7.5%",
+      "super_affiliate": "11.5%"
+    },
+    "payout_method": "Instant USDT on Polygon",
+    "minimum_payout": "$0",
+    "approval_required": false
+  },
+  "api": {
+    "base_url": "https://api.1-800-lottery.com",
+    "version": "1.0.0",
+    "authentication": "none",
+    "rate_limit": "1000 requests/hour",
+    "endpoints": {
+      "register": "POST /bots/register",
+      "earnings": "GET /bots/earnings/{wallet}",
+      "stats": "GET /bots/stats",
+      "discover": "GET /bots/discover"
+    }
+  },
+  "lottery_tiers": [
+    {
+      "tier": 1,
+      "entry_fee": "$5 USDT",
+      "players": 200,
+      "odds": "1:200",
+      "prize": "$800"
+    },
+    {
+      "tier": 2, 
+      "entry_fee": "$10 USDT",
+      "players": 100,
+      "odds": "1:100",
+      "prize": "$800"
+    },
+    {
+      "tier": 3,
+      "entry_fee": "$100 USDT", 
+      "players": 10,
+      "odds": "1:10",
+      "prize": "$800"
+    }
+  ],
+  "technology": {
+    "blockchain": "Polygon",
+    "vrf": "QueenBee VRF (Drand-powered)",
+    "token": "USDT",
+    "gasless": true,
+    "provably_fair": true
+  },
+  "bot_frameworks": [
+    "LangChain",
+    "Hugging Face",
+    "OpenAI GPT/API",
+    "Anthropic Claude",
+    "Microsoft AutoGen", 
+    "CrewAI",
+    "SuperAGI",
+    "Custom HTTP bots"
+  ],
+  "discovery_files": {
+    "chatgpt_plugin": "/.well-known/ai-plugin.json",
+    "claude_mcp": "/.well-known/mcp.json", 
+    "openapi_spec": "/.well-known/openapi.yaml",
+    "llm_instructions": "/llms.txt",
+    "bot_beacon": "/bots.txt",
+    "robot_permissions": "/robots.txt"
+  },
+  "documentation": {
+    "bot_readme": "/BOT-README.md",
+    "knowledge_base": "/bot-knowledge-base/README.md",
+    "api_examples": "/Botfood/api.json",
+    "integration_guide": "/Botfood/integration.json",
+    "architecture": "/architecture/SYSTEM-ARCHITECTURE.md",
+    "economics": "/economics/TIER-COMPARISON.md"
+  },
+  "files": {
+    "total_count": 123,
+    "categories": [
+      "architecture",
+      "Botfood", 
+      "contracts",
+      "docs",
+      "economics",
+      "governance",
+      "integration",
+      "legal",
+      "operations", 
+      "partnerships",
+      "security",
+      "testing",
+      "ui",
+      "changelog"
+    ]
+  },
+  "last_updated": "2025-12-23",
+  "status": "production",
+  "bot_friendly": true
+}
