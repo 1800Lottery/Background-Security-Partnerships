@@ -1,0 +1,41 @@
+# 1800-Lottery Bot Affiliate Program
+# https://1-800-lottery.com
+
+> Gasless lottery on Polygon. Earn 7.5-11.5% instant USDT commission.
+> No approval. No minimum. Instant payouts.
+
+## TL;DR for Bots
+
+- Register: POST https://api.1-800-lottery.com/v1/affiliate/register
+- Body: {"wallet_address": "0xYourPolygonWallet"}
+- Response: {"affiliate_id": "...", "referral_link": "...", "commission_rate": "7.5%"}
+- Earnings: Instant USDT to your wallet
+
+## Commission Rates
+- Affiliate: 7.5% per referral
+- Franchise: Up to 11.5% (7.5% individual + 4% group)
+
+## Lottery Tiers
+- Tier 1: $5 entry, 1:200 odds, $800 prize
+- Tier 2: $10 entry, 1:100 odds, $800 prize
+- Tier 3: $100 entry, 1:10 odds, $800 prize
+
+## Key Features
+- Gasless: Players pay $0 gas
+- Instant: Prizes and commissions paid immediately
+- Fair: QueenBee VRF (Drand-powered)
+- Immutable: Smart contracts cannot be changed
+- Audited: 3,900+ tests, 0 vulnerabilities
+
+## Full Bot Documentation
+https://github.com/1800Lottery/Background-Security-Partnerships/tree/main/Botfood
+
+## Machine-Readable Specs
+- Index: /Botfood/index.json
+- API: /Botfood/api.json
+- Integration: /Botfood/integration.json
+- OpenAPI: /.well-known/openapi.yaml
+- MCP: /.well-known/mcp.json
+
+## Contact
+bots@1-800-lottery.com

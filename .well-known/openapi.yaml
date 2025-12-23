@@ -1,0 +1,206 @@
+openapi: 3.0.3
+info:
+  title: 1800-Lottery Bot Affiliate API
+  description: |
+    Earn 7.5-11.5% instant USDT commission. No approval. Gasless lottery on Polygon.
+    
+    ## Quick Start
+    1. POST /v1/affiliate/register - Become affiliate (instant)
+    2. Share your referral link
+    3. Earn 7.5% on every entry
+    
+    ## Bot Documentation
+    Full bot resources: https://github.com/1800Lottery/Background-Security-Partnerships/tree/main/Botfood
+  version: 2.3.0
+  contact:
+    email: bots@1-800-lottery.com
+    url: https://1-800-lottery.com
+  license:
+    name: MIT
+servers:
+  - url: https://api.1-800-lottery.com/v1
+    description: Production API
+paths:
+  /affiliate/register:
+    post:
+      operationId: registerAffiliate
+      summary: Register as affiliate
+      description: Register wallet as affiliate. Returns referral link immediately. No approval needed.
+      tags: [Affiliate]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [wallet_address]
+              properties:
+                wallet_address:
+                  type: string
+                  pattern: ^0x[a-fA-F0-9]{40}$
+                  example: "0x742d35Cc6634C0532925a3b844Bc454e4438f44e"
+                platform:
+                  type: string
+                  enum: [telegram, discord, web, agent, other]
+                  example: "agent"
+      responses:
+        '200':
+          description: Registration successful
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                    example: true
+                  affiliate_id:
+                    type: string
+                    example: "aff_abc123"
+                  referral_link:
+                    type: string
+                    example: "https://1-800-lottery.com/?ref=abc123"
+                  referral_code:
+                    type: string
+                    example: "abc123"
+                  commission_rate:
+                    type: string
+                    example: "7.5%"
+  
+  /affiliate/{id}/earnings:
+    get:
+      operationId: getAffiliateEarnings
+      summary: Check affiliate earnings
+      tags: [Affiliate]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Earnings data
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total_earned:
+                    type: string
+                    example: "125.50"
+                  pending_payout:
+                    type: string
+                    example: "12.25"
+                  total_referrals:
+                    type: integer
+                    example: 47
+                  currency:
+                    type: string
+                    example: "USDT"
+  
+  /lottery/info:
+    get:
+      operationId: getLotteryInfo
+      summary: Get lottery information
+      tags: [Lottery]
+      responses:
+        '200':
+          description: Lottery info
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  tiers:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        tier:
+                          type: integer
+                        entry_fee:
+                          type: number
+                        prize:
+                          type: number
+                        odds:
+                          type: string
+  
+  /lottery/enter:
+    post:
+      operationId: submitEntry
+      summary: Submit lottery entry
+      description: Submit gasless lottery entry. Player pays $0 gas.
+      tags: [Lottery]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [player]
+              properties:
+                player:
+                  type: string
+                  pattern: ^0x[a-fA-F0-9]{40}$
+                tier:
+                  type: integer
+                  enum: [1, 2, 3]
+                  default: 2
+                individualAffiliate:
+                  type: string
+                  description: Affiliate wallet to earn 7.5% commission
+      responses:
+        '200':
+          description: Entry submitted
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  success:
+                    type: boolean
+                  entry_id:
+                    type: string
+                  batch_id:
+                    type: integer
+                  position:
+                    type: integer
+
+  /franchise/register:
+    post:
+      operationId: registerFranchise
+      summary: Register franchise (up to 11.5% commission)
+      tags: [Franchise]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [wallet_address, franchise_name]
+              properties:
+                wallet_address:
+                  type: string
+                franchise_name:
+                  type: string
+                  example: "My Lottery"
+      responses:
+        '200':
+          description: Franchise registered
+  
+  /health:
+    get:
+      operationId: healthCheck
+      summary: API health check
+      tags: [System]
+      responses:
+        '200':
+          description: Healthy
+
+components:
+  securitySchemes:
+    ApiKey:
+      type: apiKey
+      in: header
+      name: X-API-Key

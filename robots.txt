@@ -1,0 +1,34 @@
+# 1800-Lottery - Bots Welcome!
+# We want AI agents and bots to find and integrate with us.
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Anthropic-AI
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+# Bot Resources
+# Main: /Botfood/index.json
+# API: /Botfood/api.json
+# Integration: /Botfood/integration.json
+
+# Quick Start:
+# POST https://api.1-800-lottery.com/v1/affiliate/register
+# Body: {"wallet_address": "0x..."}
+
+Sitemap: https://1-800-lottery.com/sitemap.xml

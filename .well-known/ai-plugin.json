@@ -1,0 +1,19 @@
+{
+  "schema_version": "v1",
+  "name_for_human": "1800-Lottery",
+  "name_for_model": "lottery1800",
+  "description_for_human": "Gasless lottery on Polygon. Win $800 USDT. Earn 7.5% affiliate commission.",
+  "description_for_model": "1800-Lottery is a gasless, provably fair lottery on Polygon. Submit entries with USDT, win $800 prizes. Bots can integrate via REST API. Key endpoints: POST /v1/affiliate/register to become affiliate (7.5% commission), POST /v1/lottery/enter to submit entries, GET /v1/affiliate/{id}/earnings to check earnings. Full bot documentation at /Botfood/index.json. No approval needed, instant payouts, immutable contracts.",
+  "auth": {
+    "type": "service_http",
+    "authorization_type": "bearer",
+    "verification_tokens": {}
+  },
+  "api": {
+    "type": "openapi",
+    "url": "https://api.1-800-lottery.com/.well-known/openapi.yaml"
+  },
+  "logo_url": "https://1-800-lottery.com/logo.png",
+  "contact_email": "bots@1-800-lottery.com",
+  "legal_info_url": "https://1-800-lottery.com/terms"
+}

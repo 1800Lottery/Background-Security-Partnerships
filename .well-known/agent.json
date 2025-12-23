@@ -1,0 +1,53 @@
+{
+  "name": "1800-Lottery Affiliate Agent",
+  "description": "Earn 7.5-11.5% USDT commission for lottery referrals. No approval. Instant payouts. Gasless entries on Polygon.",
+  "url": "https://api.1-800-lottery.com",
+  "provider": {
+    "organization": "1800-Lottery",
+    "url": "https://1-800-lottery.com"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://github.com/1800Lottery/Background-Security-Partnerships/blob/main/Botfood/index.json",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": true,
+    "stateTransitionHistory": false
+  },
+  "authentication": {
+    "schemes": ["bearer"]
+  },
+  "defaultInputModes": ["text", "application/json"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "register_affiliate",
+      "name": "Register as Affiliate",
+      "description": "Register wallet, get affiliate link instantly. Earn 7.5% on all referrals.",
+      "tags": ["affiliate", "crypto", "usdt", "passive-income"],
+      "examples": [
+        "Register my wallet 0x123... as an affiliate",
+        "I want to earn commission on lottery referrals"
+      ]
+    },
+    {
+      "id": "submit_entry",
+      "name": "Submit Lottery Entry",
+      "description": "Submit gasless lottery entry for a player",
+      "tags": ["lottery", "entry", "gasless"],
+      "examples": [
+        "Enter player 0x456... in the $10 lottery",
+        "Submit a tier 2 entry for wallet 0x789..."
+      ]
+    },
+    {
+      "id": "check_earnings",
+      "name": "Check Earnings",
+      "description": "Check affiliate commission earnings",
+      "tags": ["earnings", "commission", "stats"],
+      "examples": [
+        "How much have I earned?",
+        "Check my affiliate stats"
+      ]
+    }
+  ]
+}
